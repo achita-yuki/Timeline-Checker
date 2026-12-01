@@ -1070,7 +1070,7 @@ $('hsClear').onclick=()=>{if(confirm('ล้างประวัติทั้
 
 /* ---- 2) เลือกหลายงาน + แก้พร้อมกัน ---- */
 function updBulk(){
-  sel=new Set([...sel].filter(id=>tasks.some(t=>t.id===id)));
+  {const shown=new Set([...document.querySelectorAll('.rowchk')].map(c=>c.dataset.id));sel=new Set([...sel].filter(id=>shown.has(id)&&tasks.some(t=>t.id===id)))}
   $('bulkN').textContent=sel.size;$('bulkBar').classList.toggle('on',sel.size>0);
   document.querySelectorAll('.row[data-id]').forEach(r=>r.classList.toggle('sel',sel.has(r.dataset.id)));
   const all=$('selAll');if(all){const c=[...document.querySelectorAll('.rowchk')];all.checked=c.length>0&&c.every(x=>x.checked);all.indeterminate=!all.checked&&c.some(x=>x.checked)}
