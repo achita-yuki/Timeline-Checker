@@ -135,6 +135,12 @@
 .row.flash{animation:flashrow 1.9s ease-out}
 @keyframes flashrow{0%,55%{box-shadow:inset 0 0 0 3px var(--accent)}100%{box-shadow:inset 0 0 0 3px transparent}}
 @media (prefers-reduced-motion:reduce){.row.flash{animation:none;box-shadow:inset 0 0 0 3px var(--accent)}}
+
+#dropOverlay{display:none;position:fixed;inset:0;z-index:300;pointer-events:none;place-items:center;background:color-mix(in srgb,var(--accent) 24%,rgba(8,12,20,.6));backdrop-filter:blur(3px)}
+#dropOverlay.on{display:grid}
+#dropOverlay .dz{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center;padding:52px 70px;border:3px dashed rgba(255,255,255,.85);border-radius:28px;background:rgba(0,0,0,.28)}
+#dropOverlay .dz b{font-family:'Kanit','Bai Jamjuree',sans-serif;font-size:28px;font-weight:600}
+#dropOverlay .dz span{font-size:15px;opacity:.9}
 </style>
 </head>
 <body>
@@ -190,6 +196,7 @@
           <button id="backupBtn" class="nav flex-1 justify-center border text-xs py-1.5" style="border-color:var(--line)" title="สำรองข้อมูลทั้งหมดเป็นไฟล์ JSON">สำรอง JSON</button>
           <label class="nav flex-1 justify-center border text-xs py-1.5 cursor-pointer" style="border-color:var(--line)" title="กู้คืนข้อมูลจากไฟล์ JSON">กู้คืน JSON<input id="restoreFile" type="file" accept=".json" class="hidden"></label>
         </div>
+        <p class="text-xs muted mt-1 px-1 leading-snug">หรือลากไฟล์ .xlsx .csv .json มาวางที่หน้านี้ได้เลย</p>
         <button id="clearBtn" class="nav muted mt-1"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>ล้างข้อมูลทั้งหมด</button>
       </div>
     </div>
@@ -733,14 +740,17 @@ function parseCSV(text){
   const h=(rows.shift()||[]).map(x=>x.replace(/^\uFEFF/,''));
   return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]||''])));
 }
-$('file').addEventListener('change',async e=>{
-  const f=e.target.files[0];if(!f)return;let recs=[];
+async function importSheetFile(f){
+  let recs=[];
   try{
     if(/\.csv$/i.test(f.name))recs=parseCSV(await f.text());
-    else{const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:false});
-      recs=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{raw:false,dateNF:'yyyy-mm-dd',defval:''})}
-  }catch(err){alert('อ่านไฟล์ไม่สำเร็จ: '+err.message);return}
-  let ok=0,bad=0;
+    else{
+      if(typeof XLSX==='undefined')throw new Error('ไลบรารีอ่าน Excel ยังไม่โหลด (ต้องต่ออินเทอร์เน็ตอย่างน้อยครั้งแรก)');
+      const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:false});
+      recs=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{raw:false,dateNF:'yyyy-mm-dd',defval:''});
+    }
+  }catch(err){alert(`อ่านไฟล์ “${f.name}” ไม่สำเร็จ: `+err.message);return null}
+  let ok=0,bad=0;snap();
   recs.forEach(r=>{
     const name=String(pick(r,['ชื่องาน','งาน','name','task','title'])).trim();
     const owner=String(pick(r,['ผู้รับผิดชอบ','owner','assign','responsible'])).trim();
@@ -750,8 +760,13 @@ $('file').addEventListener('change',async e=>{
     const note=String(pick(r,['หมายเหตุ','รายละเอียด','note','desc'])).trim();
     tasks.push({id:crypto.randomUUID(),name,owner:owner||'-',start,end,status:normStatus(pick(r,['สถานะ','status'])),prio,note});ok++;
   });
-  e.target.value='';save();render();
-  alert(`นำเข้าสำเร็จ ${ok} รายการ`+(bad?`\nข้าม ${bad} รายการที่ข้อมูลไม่ครบหรือวันที่ไม่ถูกต้อง`:''));
+  if(!ok)undoStack.pop();else{save();render()}
+  return {ok,bad};
+}
+const importMsg=r=>`นำเข้า ${r.ok} งาน`+(r.bad?` (ข้าม ${r.bad} แถวที่ข้อมูลไม่ครบหรือวันที่ไม่ถูกต้อง)`:'');
+$('file').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const r=await importSheetFile(f);if(r)toast(importMsg(r),r.ok>0);
 });
 
 $('tplBtn').onclick=()=>{
@@ -792,18 +807,52 @@ $('backupBtn').onclick=()=>{
   toast('สำรองข้อมูล JSON เรียบร้อย');
 };
 
-$('restoreFile').addEventListener('change',async e=>{
-  const f=e.target.files[0];if(!f)return;
+async function restoreJsonFile(f){
   try{
     const data=JSON.parse(await f.text());
-    if(!Array.isArray(data.tasks))throw new Error('โครงสร้างไฟล์ไม่ถูกต้อง');
-    if(!confirm(`พบข้อมูล ${data.tasks.length} งาน ต้องการแทนที่ข้อมูลปัจจุบันหรือไม่?`))return;
-    tasks=data.tasks;
-    if(data.cfg)cfg=data.cfg;cfg.hol=cfg.hol||[];
-    save();render();toast('กู้คืนข้อมูลสำเร็จ');
-  }catch(err){alert('กู้คืนไม่สำเร็จ: '+err.message)}
-  e.target.value='';
+    if(!data||!Array.isArray(data.tasks))throw new Error('โครงสร้างไฟล์ไม่ถูกต้อง (ไม่พบรายการ tasks)');
+    const dateOk=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'');
+    const good=data.tasks.filter(t=>t&&t.name&&dateOk(t.start)&&dateOk(t.end)&&t.end>=t.start).map(t=>({...t,id:t.id||crypto.randomUUID(),owner:t.owner||'-',status:t.status||'notstarted'}));
+    const skipped=data.tasks.length-good.length;
+    if(!confirm(`พบข้อมูล ${good.length} งาน${skipped?` (ข้าม ${skipped} รายการที่ข้อมูลไม่ถูกต้อง)`:''}\nต้องการแทนที่ข้อมูลปัจจุบันหรือไม่?`))return false;
+    snap();tasks=good;
+    if(data.cfg&&typeof data.cfg==='object')cfg=data.cfg;cfg.hol=cfg.hol||[];
+    save();render();return good.length;
+  }catch(err){alert(`กู้คืนจาก “${f.name}” ไม่สำเร็จ: `+err.message);return false}
+}
+$('restoreFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const n=await restoreJsonFile(f);if(n!==false)toast(`กู้คืนข้อมูล ${n} งานสำเร็จ`,true);
 });
+
+/* ---------- ลากไฟล์มาวางเพื่อนำเข้า / กู้คืน ---------- */
+(()=>{
+  const ov=document.createElement('div');ov.id='dropOverlay';
+  ov.innerHTML='<div class="dz"><svg class="ic" viewBox="0 0 24 24" style="width:46px;height:46px"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><b>วางไฟล์ที่นี่</b><span>Excel / CSV เพื่อนำเข้างาน หรือ JSON เพื่อกู้คืนข้อมูลสำรอง</span></div>';
+  document.body.appendChild(ov);
+  let depth=0;
+  const hasFiles=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');
+  const modalOpen=()=>!!document.querySelector('dialog[open]');
+  window.addEventListener('dragenter',e=>{if(!hasFiles(e))return;e.preventDefault();depth++;if(!modalOpen())ov.classList.add('on')});
+  window.addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect=modalOpen()?'none':'copy'});
+  window.addEventListener('dragleave',e=>{if(!hasFiles(e))return;depth=Math.max(0,depth-1);if(!depth)ov.classList.remove('on')});
+  window.addEventListener('drop',async e=>{
+    if(!hasFiles(e))return;
+    e.preventDefault();depth=0;ov.classList.remove('on');
+    if(modalOpen())return;
+    const files=[...e.dataTransfer.files];
+    const isSheet=f=>/\.(xlsx|xls|csv)$/i.test(f.name),isJson=f=>/\.json$/i.test(f.name);
+    const js=files.filter(isJson),sh=files.filter(isSheet),bad=files.filter(f=>!isSheet(f)&&!isJson(f));
+    const parts=[];let undoable=false;
+    if(js.length){const n=await restoreJsonFile(js[0]);if(n!==false){parts.push(`กู้คืน ${n} งานจากไฟล์สำรอง`);undoable=true}
+      if(js.length>1)parts.push(`ใช้เฉพาะไฟล์ JSON แรก (ข้ามอีก ${js.length-1})`)}
+    let ok=0,skip=0,fc=0;
+    for(const f of sh){const r=await importSheetFile(f);if(r){ok+=r.ok;skip+=r.skip||r.bad;fc++}}
+    if(fc){parts.push(`นำเข้า ${ok} งานจาก ${fc} ไฟล์`+(skip?` (ข้าม ${skip} แถวที่ข้อมูลไม่ครบ)`:''));if(ok)undoable=true}
+    if(bad.length)parts.push(`ไม่รองรับ ${bad.length} ไฟล์ (${bad.slice(0,2).map(f=>f.name).join(', ')}${bad.length>2?'…':''}) รองรับ .xlsx .xls .csv .json`);
+    if(parts.length)toast(parts.join(' | '),undoable);
+  });
+})();
 
 $('clearBtn').onclick=()=>{if(confirm('ล้างข้อมูลงานทั้งหมดหรือไม่? การกระทำนี้ย้อนกลับไม่ได้')){snap();tasks=[];save();render();toast('ล้างข้อมูลทั้งหมดแล้ว',true)}};
 
