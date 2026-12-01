@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline Checker Pro</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600&family=Kanit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2314a89b%22/%3E%3Cstop offset=%221%22 stop-color=%22%230a5a54%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22url%28%23g%29%22/%3E%3Crect x=%2211%22 y=%2214%22 width=%2227%22 height=%229%22 rx=%224.5%22 fill=%22%23fff%22/%3E%3Crect x=%2222%22 y=%2228%22 width=%2231%22 height=%229%22 rx=%224.5%22 fill=%22%23fff%22/%3E%3Crect x=%2213%22 y=%2242%22 width=%2221%22 height=%229%22 rx=%224.5%22 fill=%22%23fff%22 fill-opacity=%22.92%22/%3E%3Crect x=%2236%22 y=%227%22 width=%226%22 height=%2250%22 rx=%223%22 fill=%22%23ff4d4f%22 stroke=%22%230e7a70%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0f766e">
+<style>
+  /* ลงทะเบียนตัวแปรสีเป็นชนิด <color> เพื่อให้เปลี่ยนสีแบบค่อยๆ เฟด (ธีม/โหมด/สถานะงาน) แม้ในกราเดียนต์ */
+  @property --ink{syntax:'<color>';inherits:true;initial-value:#0d2a28}
+  @property --muted{syntax:'<color>';inherits:true;initial-value:#5d716f}
+  @property --line{syntax:'<color>';inherits:true;initial-value:#dde6e5}
+  @property --card{syntax:'<color>';inherits:true;initial-value:#ffffff}
+  @property --bg{syntax:'<color>';inherits:true;initial-value:#f2f7f6}
+  @property --hdr{syntax:'<color>';inherits:true;initial-value:#f7faf9}
+  @property --hover{syntax:'<color>';inherits:true;initial-value:#f3f7f6}
+  @property --on{syntax:'<color>';inherits:true;initial-value:#ffffff}
+  @property --wk{syntax:'<color>';inherits:true;initial-value:rgba(100,116,139,.07)}
+  @property --today{syntax:'<color>';inherits:true;initial-value:rgba(216,57,59,.07)}
+  @property --accent{syntax:'<color>';inherits:true;initial-value:#0f766e}
+  @property --tg{syntax:'<color>';inherits:true;initial-value:#15803d}
+  @property --tb{syntax:'<color>';inherits:true;initial-value:#1d4ed8}
+  @property --ta{syntax:'<color>';inherits:true;initial-value:#a85d00}
+  @property --tr{syntax:'<color>';inherits:true;initial-value:#b91c1c}
+  @property --c{syntax:'<color>';inherits:true;initial-value:#2f6fdb}
+  @property --tx{syntax:'<color>';inherits:true;initial-value:#1d4ed8}
+  :root{--ink:#0d2a28;--muted:#5d716f;--line:#dde6e5;--card:#fff;--bg:#f2f7f6;--hdr:#f7faf9;--hover:#f3f7f6;--on:#fff;
+    --wk:rgba(100,116,139,.07);--today:rgba(216,57,59,.07);--accent:#0f766e;--tg:#15803d;--tb:#1d4ed8;--ta:#a85d00;--tr:#b91c1c}
+  :root.ready{transition:--ink .55s ease,--muted .55s ease,--line .55s ease,--card .55s ease,--bg .55s ease,--hdr .55s ease,--hover .55s ease,--on .55s ease,--wk .55s ease,--today .55s ease,--accent .55s ease,--tg .55s ease,--tb .55s ease,--ta .55s ease,--tr .55s ease}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Bai Jamjuree','Noto Sans Thai',system-ui,sans-serif;font-size:15px;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .font-s{font-family:'Kanit','Bai Jamjuree',sans-serif}
+  .muted{color:var(--muted)}
+  .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  button,input,select,textarea{font-family:inherit}
+  button{cursor:pointer}
+  .tt{display:inline-flex;align-items:center;gap:6px}
+  .tt .field{width:auto;padding:0 10px}
+  .tt .ib{width:40px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:12px}
+  .tt .ib:disabled{opacity:.35;cursor:not-allowed}
+  .real-n{outline:2px solid #d8393b;outline-offset:-1px;border-radius:7px;padding:2px 6px}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .app{display:flex;height:100vh}
+  .side{width:268px;flex-shrink:0;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:16px}
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;padding:22px 28px;background:var(--bg);overflow-y:auto}
+  .grp{font-size:13px;font-weight:600;color:var(--muted);padding:0 10px 6px}
+  .nav{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:10px;font-size:14px;text-align:left;color:var(--ink)}
+  .nav:hover{background:var(--hover)}
+  .nav.on{background:color-mix(in srgb,var(--accent) 12%,var(--card));font-weight:600}
+  .nav .n{margin-left:auto;color:var(--muted);font-weight:500;font-size:13px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap}
+  .btn-primary{color:var(--on);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,#000));box-shadow:0 6px 14px -6px var(--accent)}
+  .btn-primary:hover{filter:brightness(1.1)}
+  .btn-ghost{border:1px solid var(--line);background:var(--card)}.btn-ghost:hover{background:var(--hover)}
+  .field{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;height:40px;padding:0 12px;font-size:14px;width:100%}
+  textarea.field{height:auto;padding:10px 12px;resize:vertical}
+  .seg{display:flex;background:var(--hdr);border:1px solid var(--line);border-radius:12px;padding:3px}
+  .seg button{flex:1;height:30px;font-size:13px;font-weight:500;border-radius:9px;color:var(--muted);padding:0 8px;white-space:nowrap}
+  .seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.16)}
+  .setcard{border:1px solid color-mix(in srgb,#f5a524 40%,var(--line));border-radius:14px;padding:12px 14px;background:color-mix(in srgb,#f5a524 9%,var(--card))}
+  .stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+  .stepper button{width:30px;height:34px;font-size:17px;color:var(--muted)}.stepper button:hover{background:var(--hover);color:var(--ink)}
+  .stepper input{width:52px;height:34px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);background:transparent;color:var(--ink);text-align:center;font-size:16px;font-weight:600;font-family:inherit;-moz-appearance:textfield}
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .sw{width:30px;height:30px;border-radius:50%;border:2px solid transparent;display:grid;place-items:center;transition:transform .2s,border-color .3s}
+  .sw:hover{transform:scale(1.12)}
+  .sw i{width:20px;height:20px;border-radius:50%;display:block}.sw.on{border-color:var(--ink)}
+  .sw.on i{animation:swpop .5s ease}
+  @keyframes swpop{0%{transform:scale(.55)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+  .seg button{transition:background-color .3s,color .3s,box-shadow .3s}
+  .nav,.tile,.btn{transition:background-color .25s,color .25s,border-color .25s,box-shadow .25s,transform .15s}
+  .av{width:30px;height:30px;border-radius:50%;color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;flex-shrink:0}
+  .av.sm{width:22px;height:22px;font-size:11px}
+  .hero{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:center;padding:20px 24px;border-radius:22px;border:1px solid var(--line);margin-bottom:14px;
+    background:radial-gradient(720px 260px at 0% 0%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 70%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 6%,var(--card)),var(--card))}
+  .ringwrap{position:relative;width:108px;height:108px}
+  .ringtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+  .tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:10px}
+  .tile{display:flex;align-items:center;gap:12px;padding:11px 14px 11px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;transition:transform .15s,box-shadow .15s}
+  .tile:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(0,0,0,.3)}
+  .tile.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+  .tile .ti{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 17%,transparent);color:var(--c)}
+  .board{flex:1 1 0;min-height:520px;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 30px -18px rgba(0,0,0,.25)}
+  .sticky-l{position:sticky;left:0;z-index:10;background:var(--rb,var(--card));border-right:1px solid var(--line);box-shadow:8px 0 12px -10px rgba(0,0,0,.22)}
+  .row{--rb:var(--card);background:var(--rb);border-bottom:1px solid var(--line);transition:--c .65s ease,--tx .65s ease,background-color .15s}.row:last-child{border-bottom:0}
+  .row.alt{--rb:color-mix(in srgb,var(--ink) 3.2%,var(--card))}
+  .row:hover{--rb:color-mix(in srgb,var(--accent) 8%,var(--card))}
+  .chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px;white-space:nowrap}
+  .prio-badge{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;padding:1px 8px;border-radius:7px;line-height:1.4}
+  .ib{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--muted)}
+  .ib:hover{background:var(--line);color:var(--ink)}.ib-del:hover{color:#d8393b}
+  .bw{position:absolute;top:0;bottom:0;cursor:grab;user-select:none}
+  .bw:active{cursor:grabbing}
+  .trk,.fl{position:absolute;left:0;top:24px;height:18px;border-radius:9px}
+  .trk{right:0;background:color-mix(in srgb,var(--c) 24%,transparent)}
+  .fl{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c));box-shadow:0 4px 9px -4px var(--c);transition:width .75s cubic-bezier(.2,.8,.2,1)}
+  .dm{position:absolute;right:-10px;top:23px;width:20px;height:20px;transform:rotate(45deg);border-radius:5px;background:var(--c);box-shadow:0 0 0 3px var(--rb,var(--card))}
+  .bw:hover .trk{background:color-mix(in srgb,var(--c) 38%,transparent)}
+  .ext{position:absolute;top:32px;height:0;border-top:2.5px dashed var(--c);opacity:.85}
+  .lt{position:absolute;top:10px;font-size:12.5px;font-weight:600;color:var(--tr);white-space:nowrap}
+  .tip{position:fixed;z-index:60;max-width:380px;background:var(--ink);color:var(--card);padding:8px 13px;border-radius:10px;font-size:14px;line-height:1.5;box-shadow:0 10px 28px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .12s;white-space:pre-line;word-break:break-word}
+  .tip.show{opacity:1}
+  .rseg{transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1),stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),opacity .4s}
+  .today-n{position:relative;z-index:1;background:#d8393b;color:#fff;font-weight:600;border-radius:7px;padding:2px 6px}
+  .toast{position:fixed;bottom:22px;right:24px;z-index:50;background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:500;box-shadow:0 10px 25px rgba(0,0,0,.25);opacity:0;transform:translateY(12px);pointer-events:none;transition:all .2s}
+  .toast.show{opacity:1;transform:translateY(0)}
+  dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:0;width:min(520px,92vw);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+  dialog::backdrop{background:rgba(10,15,25,.55)}
+  .lbl{display:block;font-size:13.5px;font-weight:500;color:var(--muted)}.lbl .field{margin-top:6px;color:var(--ink);font-weight:400}
+  @media (max-width:960px){.app{flex-direction:column;height:auto}.side{width:auto;border-right:0;border-bottom:1px solid var(--line)}.board{max-height:70vh}.hero{grid-template-columns:1fr}}
+  #toast.show{pointer-events:auto}
+  @media print{
+    @page{size:A4 landscape;margin:10mm}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .side,#toast,#todayBtn,#zoomSeg,dialog{display:none!important}
+    .app{display:block!important;height:auto!important}.main{padding:0!important;background:#fff!important}
+    .board{max-height:none!important;overflow:visible!important;box-shadow:none!important}
+  }
+  .row.sel{--rb:color-mix(in srgb,var(--accent) 14%,var(--card))}
+  #bulkBar{display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);max-width:96vw}
+  #bulkBar.on{display:flex}#bulkBar .field{height:36px;font-size:14px;width:auto}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font-weight:600;color:var(--muted);padding:6px 8px;font-size:13px;white-space:nowrap}
+  .tbl td{padding:7px 8px;border-top:1px solid var(--line)}
+  .hc{min-width:46px;text-align:center;border-radius:8px;font-weight:600;padding:6px 0}
+  .wide{width:min(1000px,96vw)!important}.wide .body{max-height:76vh;overflow:auto}
+  .kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+
+.bw.dragging{cursor:grabbing;z-index:8;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+#dragTip{display:none;position:fixed;z-index:200;pointer-events:none;background:var(--ink);color:var(--card);padding:6px 11px;border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.row.flash{animation:flashrow 1.9s ease-out}
+@keyframes flashrow{0%,55%{box-shadow:inset 0 0 0 3px var(--accent)}100%{box-shadow:inset 0 0 0 3px transparent}}
+@media (prefers-reduced-motion:reduce){.row.flash{animation:none;box-shadow:inset 0 0 0 3px var(--accent)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="flex items-center gap-3 px-1">
+      <svg width="32" height="32" viewBox="0 0 26 26"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="color-mix(in srgb,var(--accent) 60%,#000)"/></linearGradient></defs><rect x="1" y="1" width="24" height="24" rx="7" fill="url(#lg)"/><rect x="6" y="8" width="9" height="3" rx="1.5" fill="#fff"/><rect x="10" y="14" width="10" height="3" rx="1.5" fill="#fff"/><rect x="14.2" y="4" width="1.8" height="18" rx=".9" fill="#ff6b6b"/></svg>
+      <div>
+        <span class="font-s text-[18px] font-semibold leading-tight block">ทามไลน์เช็คเกอร์</span>
+        <span class="text-[11px] muted">Timeline Checker Pro</span>
+      </div>
+    </div>
+    <button id="addBtn" class="btn btn-primary w-full"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>เพิ่มงานใหม่</button>
+    
+    <div>
+      <div class="grp flex items-center justify-between"><span>ผู้รับผิดชอบ</span><button id="peopleBtn" type="button" class="text-xs underline" style="color:var(--muted)" title="เพิ่ม / นำผู้รับผิดชอบออก">+ เพิ่ม / นำออก</button></div>
+      <nav id="navOwner" class="flex flex-col gap-0.5 max-h-44 overflow-y-auto"></nav>
+    </div>
+
+    <div>
+      <div class="grp">ระดับความสำคัญ</div>
+      <div id="prioSeg" class="seg">
+        <button data-p="all" class="on">ทั้งหมด</button>
+        <button data-p="high">สูง</button>
+        <button data-p="medium">ปกติ</button>
+        <button data-p="low">ต่ำ</button>
+      </div>
+    </div>
+
+    <div class="mt-auto flex flex-col gap-3">
+      <div class="setcard">
+        <div class="flex items-center gap-2 text-sm font-semibold"><i class="w-2.5 h-2.5 rounded-full" style="background:#f5a524"></i>เกณฑ์แจ้งเตือนใกล้กำหนด</div>
+        <div class="flex items-center gap-2 mt-2 text-sm">ภายใน
+          <span class="stepper"><button id="soonDec" aria-label="ลดจำนวนวัน">−</button><input id="soonInput" type="number" min="1" max="365" inputmode="numeric" aria-label="จำนวนวันที่ถือว่าใกล้กำหนด"><button id="soonInc" aria-label="เพิ่มจำนวนวัน">+</button></span> วัน</div>
+        <label class="flex items-center gap-2 text-sm mt-3 cursor-pointer"><input id="wdChk" type="checkbox" style="accent-color:var(--accent)"> นับเฉพาะวันทำการ</label>
+        <button id="holBtn" type="button" class="text-xs underline mt-1.5 block" style="color:var(--muted)">ตั้งวันหยุด (<span id="holN">0</span> วัน)</button>
+        <button id="notifBtn" type="button" class="text-xs underline mt-1.5 block" style="color:var(--muted)">เปิดแจ้งเตือนเบราว์เซอร์</button>
+      </div>
+
+      <div class="px-1">
+        <div id="swatches" class="flex gap-1.5 mb-2"></div>
+        <div id="modeSeg" class="seg"><button data-m="auto">อัตโนมัติ</button><button data-m="light">สว่าง</button><button data-m="dark">มืด</button></div>
+      </div>
+
+      <div class="flex flex-col gap-0.5 border-t pt-2.5" style="border-color:var(--line)">
+        <button id="helpBtn" class="nav"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.3M12 17h.01"/></svg>คู่มือการใช้งาน</button>
+        <label class="nav cursor-pointer"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>นำเข้า Excel / CSV<input id="file" type="file" accept=".xlsx,.xls,.csv" class="hidden"></label>
+        <button id="tplBtn" class="nav"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>ดาวน์โหลดไฟล์ตัวอย่าง (.xlsx)</button>
+        <button id="exportXlsxBtn" class="nav"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>ส่งออก Excel (.xlsx) / CSV</button>
+        <button id="icsBtn" class="nav" title="ส่งออกเป็นปฏิทิน (.ics) เปิดใน Google Calendar / Outlook"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>ส่งออกปฏิทิน .ics</button>
+        <button id="printBtn" class="nav" title="พิมพ์ หรือบันทึกเป็น PDF"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>พิมพ์ / PDF</button>
+        <div class="flex gap-1 mt-1">
+          <button id="backupBtn" class="nav flex-1 justify-center border text-xs py-1.5" style="border-color:var(--line)" title="สำรองข้อมูลทั้งหมดเป็นไฟล์ JSON">สำรอง JSON</button>
+          <label class="nav flex-1 justify-center border text-xs py-1.5 cursor-pointer" style="border-color:var(--line)" title="กู้คืนข้อมูลจากไฟล์ JSON">กู้คืน JSON<input id="restoreFile" type="file" accept=".json" class="hidden"></label>
+        </div>
+        <button id="clearBtn" class="nav muted mt-1"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>ล้างข้อมูลทั้งหมด</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="hero">
+      <div>
+        <div id="dateTxt" class="text-sm muted"></div>
+        <h1 id="headTxt" class="font-s text-[30px] font-semibold leading-snug mt-1"></h1>
+        <div id="headSub" class="text-sm muted mt-1"></div>
+      </div>
+      <div id="ring" class="ringwrap"></div>
+      <div id="tiles" class="tiles"></div>
+    </section>
+
+    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+      <div class="relative flex-1 min-w-[200px]" style="max-width:340px">
+        <svg class="ic absolute left-3 top-1/2 -translate-y-1/2 muted" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="ค้นหางาน, ผู้รับผิดชอบ, หมายเหตุ..." class="field" style="padding-left:36px">
+      </div>
+      
+      <select id="sortSel" class="field" style="width:auto" aria-label="เรียงลำดับงาน">
+        <option value="start">เรียงตาม: วันเริ่มต้น</option>
+        <option value="end">เรียงตาม: กำหนดส่ง (ด่วนก่อน)</option>
+        <option value="prio">เรียงตาม: ความสำคัญ</option>
+        <option value="owner">เรียงตาม: ผู้รับผิดชอบ</option>
+      </select>
+
+      <div class="tt ml-auto" title="ย้อนดูสถานะของทามไลน์ ณ วันที่ผ่านมา">
+        <button id="dPrev" class="ib" aria-label="วันก่อนหน้า"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <input id="dRef" type="date" class="field" aria-label="ดูสถานะ ณ วันที่">
+        <button id="dNext" class="ib" aria-label="วันถัดไป"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div id="zoomSeg" class="seg" style="width:180px"><button data-z="14">ย่อ</button><button data-z="26" class="on">ปกติ</button><button data-z="42">ขยาย</button></div>
+      <button id="sumBtn" class="btn btn-ghost" title="สร้างข้อความสรุปสำหรับส่งทีม"><svg class="ic" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4"/></svg>คัดลอกสรุป</button>
+      <button id="wlBtn" class="btn btn-ghost"><svg class="ic" viewBox="0 0 24 24"><path d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 10a4 4 0 100-8 4 4 0 000 8zM21 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8"/></svg>ภาระงาน</button>
+      <button id="stBtn" class="btn btn-ghost"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>สถิติ</button>
+      <button id="hsBtn" class="btn btn-ghost"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ประวัติ</button>
+      <button id="todayBtn" class="btn btn-ghost"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>ไปที่วันนี้</button>
+    </div>
+
+    <section id="board" class="board"></section>
+  </main>
+</div>
+
+<div id="bulkBar" role="toolbar" aria-label="จัดการหลายงาน">
+  <span class="text-sm font-semibold"><span id="bulkN">0</span> งานที่เลือก</span>
+  <select id="bulkStatus" class="field"><option value="">เปลี่ยนสถานะ…</option><option value="notstarted">ยังไม่เริ่ม</option><option value="inprogress">กำลังดำเนินการ</option><option value="completed">เสร็จสิ้น</option></select>
+  <select id="bulkOwner" class="field"></select>
+  <span class="inline-flex items-center gap-1.5"><input id="bulkShift" type="number" class="field" style="width:84px" placeholder="± วัน" aria-label="เลื่อนกำหนดกี่วัน"><button id="bulkShiftBtn" type="button" class="btn btn-ghost" style="height:36px">เลื่อนวัน</button></span>
+  <button id="bulkDel" type="button" class="btn btn-ghost" style="height:36px;color:var(--tr)">ลบ</button>
+  <button id="bulkClr" type="button" class="btn btn-ghost" style="height:36px">ยกเลิกการเลือก</button>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<dialog id="sumDlg" style="width:min(640px,96vw)"><div class="p-6">
+  <h3 class="font-s text-lg font-semibold">สรุปรายงานสำหรับส่งทีม</h3>
+  <label class="flex items-center gap-2 text-sm mt-3 cursor-pointer"><input id="sumGrp" type="checkbox" style="accent-color:var(--accent)"> จัดกลุ่มตามผู้รับผิดชอบ</label>
+  <textarea id="sumTxt" class="field mt-3" rows="14" style="height:auto;padding:12px;line-height:1.55;font-family:inherit" aria-label="ข้อความสรุป"></textarea>
+  <p id="sumMsg" class="text-sm mt-2" style="min-height:1.25rem;color:var(--muted)"></p>
+  <div class="flex justify-end gap-2 mt-3"><button id="sumClose" type="button" class="btn btn-ghost">ปิด</button><button id="sumCopy" type="button" class="btn btn-primary">คัดลอกข้อความ</button></div>
+</div></dialog>
+
+<dialog id="wlDlg" class="wide"><div class="p-6">
+  <div class="flex items-start justify-between gap-4"><div><h3 class="font-s text-lg font-semibold">ภาระงานต่อคน</h3>
+    <p class="text-sm muted mt-1">จำนวนงานที่ยังไม่เสร็จและซ้อนกันในแต่ละสัปดาห์ (10 สัปดาห์ถัดไป เริ่มจากสัปดาห์นี้)</p></div>
+    <label class="text-sm muted flex items-center gap-2 shrink-0">งานซ้อนเกิน <input id="wlCap" type="number" min="1" max="50" class="field" style="width:64px;height:36px;text-align:center"> งาน = หนัก</label></div>
+  <div id="wlBody" class="body mt-4"></div>
+  <div class="flex justify-end mt-4"><button id="wlClose" type="button" class="btn btn-ghost">ปิด</button></div>
+</div></dialog>
+
+<dialog id="stDlg" class="wide"><div class="p-6">
+  <h3 class="font-s text-lg font-semibold">แดชบอร์ดสถิติ</h3>
+  <div id="stBody" class="body mt-3"></div>
+  <div class="flex justify-end mt-4"><button id="stClose" type="button" class="btn btn-ghost">ปิด</button></div>
+</div></dialog>
+
+<dialog id="hsDlg" style="width:min(680px,96vw)"><div class="p-6">
+  <h3 class="font-s text-lg font-semibold">ประวัติการเปลี่ยนแปลง</h3>
+  <p class="text-sm muted mt-1">บันทึกการเพิ่ม แก้ไข ลบ และเลื่อนวันอัตโนมัติ เก็บในเบราว์เซอร์นี้ล่าสุด 400 รายการ</p>
+  <div id="hsBody" class="mt-3" style="max-height:62vh;overflow:auto"></div>
+  <div class="flex justify-between mt-4"><button id="hsClear" type="button" class="btn btn-ghost" style="color:var(--tr)">ล้างประวัติ</button><button id="hsClose" type="button" class="btn btn-ghost">ปิด</button></div>
+</div></dialog>
+
+<dialog id="dlg">
+  <form id="form" method="dialog" class="p-7 space-y-4">
+    <h2 id="dlgTitle" class="font-s text-xl font-bold">เพิ่มงาน</h2>
+    <label class="lbl">ชื่องาน<input id="fName" required class="field"></label>
+    <div class="grid grid-cols-2 gap-3">
+      <label class="lbl">ผู้รับผิดชอบ<input id="fOwner" required class="field" list="ownerList"><datalist id="ownerList"></datalist></label>
+      <div>
+        <div class="lbl mb-1.5">ระดับความสำคัญ</div>
+        <div id="fPrioSeg" class="seg">
+          <button type="button" data-p="high">สูง</button>
+          <button type="button" data-p="medium" class="on">ปกติ</button>
+          <button type="button" data-p="low">ต่ำ</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <label class="lbl">วันที่เริ่มต้น<input id="fStart" type="date" required class="field"></label>
+      <label class="lbl">วันที่สิ้นสุด / กำหนดส่ง<input id="fEnd" type="date" required class="field"></label>
+    </div>
+    <div><div class="lbl mb-1.5">สถานะปัจจุบัน</div>
+      <div id="fStatusSeg" class="seg"><button type="button" data-s="notstarted">ยังไม่เริ่ม</button><button type="button" data-s="inprogress">กำลังดำเนินการ</button><button type="button" data-s="completed">เสร็จสิ้น</button></div></div>
+    <label class="lbl">ความคืบหน้าของงาน <span id="fPctVal" class="font-semibold" style="color:var(--ink)">0%</span>
+      <input id="fPct" type="range" min="0" max="100" step="5" value="0" class="w-full mt-1" style="accent-color:var(--accent)"></label>
+    <label class="lbl">รายละเอียด / หมายเหตุ (ไม่บังคับ)<textarea id="fNote" rows="2" placeholder="เช่น ลิงก์เอกสาร, เงื่อนไขเพิ่มเติม..." class="field"></textarea></label>
+    <p id="fErr" class="text-sm hidden" style="color:var(--tr)"></p>
+    <div class="flex justify-end gap-2 pt-2">
+      <button type="button" id="cancelBtn" class="btn btn-ghost">ยกเลิก</button>
+      <button type="submit" class="btn btn-primary">บันทึกงาน</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="peopleDlg" style="width:min(480px,94vw)"><div class="p-6">
+  <h3 class="font-s text-lg font-semibold">จัดการผู้รับผิดชอบ</h3>
+  <p class="text-sm muted mt-1">เพิ่มสมาชิกทีมไว้เลือกเป็นผู้รับผิดชอบตอนสร้างงาน หรือนำออกเมื่อไม่ได้ร่วมงานแล้ว (พิมพ์ชื่อใหม่ในฟอร์มงานก็เพิ่มให้อัตโนมัติ)</p>
+  <div class="flex gap-2 mt-4"><input id="pName" class="field" placeholder="ชื่อผู้รับผิดชอบใหม่" maxlength="40"><button id="pAdd" type="button" class="btn btn-primary">เพิ่ม</button></div>
+  <p id="pMsg" class="text-sm mt-2" style="min-height:1.25rem;color:var(--muted)"></p>
+  <div id="pList" class="mt-2 flex flex-col gap-1.5" style="max-height:46vh;overflow:auto"></div>
+  <div class="flex justify-end mt-5"><button id="pClose" type="button" class="btn btn-ghost">ปิด</button></div>
+</div></dialog>
+
+<dialog id="rmDlg" style="width:min(440px,94vw)"><div class="p-6">
+  <h3 id="rmTitle" class="font-s text-lg font-semibold"></h3>
+  <p id="rmDesc" class="text-sm muted mt-1"></p>
+  <label class="lbl mt-4">ย้ายงานเหล่านี้ไปให้<select id="rmTo" class="field"></select></label>
+  <div class="flex justify-end gap-2 mt-5"><button id="rmCancel" type="button" class="btn btn-ghost">ยกเลิก</button><button id="rmOk" type="button" class="btn btn-primary">นำออก</button></div>
+</div></dialog>
+
+<dialog id="holDlg" style="width:min(460px,94vw)"><div class="p-6">
+  <h3 class="font-s text-lg font-semibold">ตั้งวันหยุด</h3>
+  <p class="text-sm muted mt-1">เพิ่มวันหยุดนักขัตฤกษ์หรือวันหยุดบริษัท (เสาร์-อาทิตย์ถือเป็นวันหยุดอยู่แล้ว) ใช้เมื่อเปิด “นับเฉพาะวันทำการ”</p>
+  <div class="flex gap-2 mt-4"><input id="holDate" type="date" class="field"><button id="holAdd" type="button" class="btn btn-primary">เพิ่ม</button></div>
+  <div id="holList" class="flex flex-wrap gap-2 mt-4"></div>
+  <div class="flex justify-end mt-5"><button id="holClose" type="button" class="btn btn-ghost">ปิด</button></div>
+</div></dialog>
+
+<dialog id="helpDlg" style="width:min(740px,94vw)">
+  <div class="flex items-center justify-between px-7 pt-6 pb-3" style="border-bottom:1px solid var(--line)">
+    <h2 class="font-s text-xl font-bold">คู่มือการใช้งาน (ฉบับอัปเดต)</h2>
+    <button type="button" id="helpClose" class="ib" aria-label="ปิด"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="px-7 py-5 space-y-5 text-[14.5px] leading-relaxed" style="max-height:74vh;overflow:auto">
+    <p class="muted">ทามไลน์เช็คเกอร์ช่วยติดตามกำหนดส่งของงานแต่ละงาน พร้อมจัดระดับความสำคัญ ลากเลื่อนวันบนกราฟ และย้อนดูสถานะย้อนหลังได้</p>
+
+    <section><h3 class="font-s text-[16px] font-semibold mb-1.5">1. การจัดการงานและระดับความสำคัญ</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>กด <b>เพิ่มงานใหม่</b> กรอกชื่องาน ผู้รับผิดชอบ ระดับความสำคัญ (สูง / ปกติ / ต่ำ) วันที่เริ่ม–สิ้นสุด สถานะ และหมายเหตุ</li>
+        <li><b>เลื่อนวันอย่างรวดเร็ว (Drag-to-Move):</b> คลิกค้างที่แถบงานบนตารางทามไลน์แล้วลากซ้ายหรือขวาเพื่อเลื่อนวันเริ่มและวันสิ้นสุดได้ทันที (หากคลิกเฉยๆ จะเปิดหน้าแก้ไข)</li>
+        <li><b>ทำสำเนา (Duplicate):</b> เอาเมาส์วางบนแถวงานแล้วกดปุ่มคัดลอก เพื่อสร้างงานลักษณะเดียวกันอย่างรวดเร็ว</li>
+      </ul></section>
+
+    <section><h3 class="font-s text-[16px] font-semibold mb-1.5">2. ความหมายของสีและสถานะ</h3>
+      <ul class="space-y-1">
+        <li><i class="inline-block w-3 h-3 rounded-full align-middle mr-2" style="background:#2f6fdb"></i><b>ตามแผน</b> ยังมีเวลาเหลือมากกว่าเกณฑ์แจ้งเตือน</li>
+        <li><i class="inline-block w-3 h-3 rounded-full align-middle mr-2" style="background:#e8a317"></i><b>ใกล้กำหนด</b> เหลือเวลาไม่เกินจำนวนวันที่ตั้งไว้ (ปรับได้ในกล่อง “เกณฑ์แจ้งเตือนใกล้กำหนด”)</li>
+        <li><i class="inline-block w-3 h-3 rounded-full align-middle mr-2" style="background:#d8393b"></i><b>ล่าช้า</b> เลยวันสิ้นสุดแล้วแต่ยังไม่เสร็จ มีเส้นประต่อท้ายบอกจำนวนวันที่ล่าช้า</li>
+        <li><i class="inline-block w-3 h-3 rounded-full align-middle mr-2" style="background:#2f9461"></i><b>เสร็จสิ้น</b> งานที่เสร็จแล้ว (ระบบบันทึกวันที่กดเสร็จไว้สำหรับย้อนดูอดีต)</li>
+      </ul></section>
+
+    <section><h3 class="font-s text-[16px] font-semibold mb-1.5">3. ย้อนดูทามไลน์รายวัน (Time-Travel)</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>ใช้ปุ่ม ◀ ▶ หรือช่องเลือกวันที่บนแถบเครื่องมือ เพื่อย้อนดูสถานะ ณ วันที่ผ่านมา เส้นแดง การ์ดสรุป และวงแหวน % จะคำนวณใหม่ตามวันที่เลือก</li>
+        <li>กด <b>ไปที่วันนี้</b> เพื่อกลับสู่ปัจจุบัน</li>
+      </ul></section>
+
+    <section><h3 class="font-s text-[16px] font-semibold mb-1.5">4. นำเข้า ส่งออก และสำรองข้อมูล</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><b>ดาวน์โหลดไฟล์ตัวอย่าง (.xlsx):</b> โหลดไฟล์ต้นแบบที่มีหัวคอลัมน์มาตรฐาน (ชื่องาน, ผู้รับผิดชอบ, ความสำคัญ, วันที่เริ่มต้น, วันที่สิ้นสุด, สถานะ, หมายเหตุ) ไปกรอกข้อมูลได้ทันที</li>
+        <li><b>นำเข้า Excel / CSV:</b> รองรับทั้งวันที่ <code>2026-11-27</code>, <code>27/11/2026</code> และปี พ.ศ.</li>
+        <li><b>สำรอง / กู้คืน JSON:</b> เก็บข้อมูลทั้งหมดรวมถึงประวัติวันที่สร้าง/วันที่เสร็จ และการตั้งค่าธีม เพื่อย้ายเครื่องหรือสำรองข้อมูล</li>
+      </ul></section>
+  </div>
+</dialog>
+
+<script>
+const KEY='timeline-checker-v1', CFG='timeline-checker-cfg', TKEY='timeline-checker-theme';
+const DAY=86400000, HH=60; let LW=726; var sel=new Set(); var lastMin=null,lastPx=0,focusId=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const diff=(a,b)=>Math.round((a-b)/DAY);
+const fmtS=d=>d.toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+const fmtF=d=>d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
+const today=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const STAT_TH={notstarted:'ยังไม่เริ่ม',inprogress:'กำลังดำเนินการ',completed:'เสร็จสิ้น'};
+const PRIO_TH={high:'สูง',medium:'ปกติ',low:'ต่ำ'};
+const PRIO_RANK={high:1,medium:2,low:3};
+const COL={completed:'#2f9461',ontrack:'#2f6fdb',soon:'#e8a317',overdue:'#d8393b'};
+const TX={completed:'--tg',ontrack:'--tb',soon:'--ta',overdue:'--tr'};
+const IC_EDIT='<svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
+const IC_DUP='<svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>';
+const IC_DEL='<svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>';
+
+const AV=['#2f6fdb','#0d9488','#9333ea','#db2777','#ea580c','#0891b2','#65a30d','#4f46e5'];
+const avc=x=>{let h=0;for(const c of x)h=(h*31+c.charCodeAt(0))>>>0;return AV[h%AV.length]};
+const ini=x=>Array.from(String(x).trim().replace(/^[เแโใไ]+/,''))[0]||'?';
+let tasks=[], cfg={soon:3}, fStatus='all', fOwner='', fPrio='all', sortBy='start', px=26, editId=null, formStatus='notstarted', formPrio='medium', firstScroll=true, todayXs=0, ref=today;
+
+let toastT;
+function toast(msg,undoable){const el=$('toast');el.textContent=msg;if(undoable){const b=document.createElement('button');b.textContent='เลิกทำ';b.style.cssText='margin-left:14px;font-weight:700;text-decoration:underline';b.onclick=()=>{undo();el.classList.remove('show')};el.appendChild(b)}el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),undoable?6000:2600)}
+
+function load(){
+  try{const c=JSON.parse(localStorage.getItem(CFG));if(c&&c.soon)cfg=c}catch(e){}
+  try{const t=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(t)){tasks=t.map(x=>({prio:'medium',note:'',...x}));return}}catch(e){}
+  const mk=(n,o,s,e,st,p='medium',nt='')=>({id:crypto.randomUUID(),name:n,owner:o,start:iso(addD(today,s)),end:iso(addD(today,e)),status:st,prio:p,note:nt});
+  tasks=[
+    mk('ออกแบบโครงสร้างฐานข้อมูล','สมชาย',-20,-8,'completed','high','ERD ผ่านการอนุมัติแล้ว'),
+    mk('พัฒนาหน้าล็อกอิน','มานี',-12,-2,'inprogress','high','รอเชื่อมระบบสิทธิ์ผู้ใช้งาน'),
+    mk('เตรียมข้อมูลทดสอบ','วีระ',-5,2,'inprogress','medium','ใช้ชุดข้อมูลจำลอง 500 รายการ'),
+    mk('เขียนเอกสารคู่มือผู้ใช้','ศิริพร',-3,12,'inprogress','low',''),
+    mk('ทดสอบระบบรวม (UAT)','สมชาย',4,18,'notstarted','high','นัดประชุมทีม QA'),
+    mk('อบรมผู้ใช้งาน','มานี',20,26,'notstarted','medium','')
+  ];
+  save();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(tasks));localStorage.setItem(CFG,JSON.stringify(cfg))}catch(e){}}
+
+function eff(t){
+  if(ref.getTime()===today.getTime())return t.status;
+  if(t.status==='completed'&&parse(t.done||t.end)<=ref)return'completed';
+  return ref<parse(t.start)?'notstarted':'inprogress';
+}
+function calc(t){
+  const st=eff(t);
+  if(st==='completed')return{k:'completed',st,label:'เสร็จสิ้น',note:'เสร็จสิ้น'};
+  const d=cfg.wd?wdiff(ref,parse(t.end)):diff(parse(t.end),ref),U=cfg.wd?'วันทำการ':'วัน';
+  if(d<0)return{k:'overdue',st,label:'เกินกำหนด',note:`ล่าช้า ${-d} ${U}`};
+  if(d<=cfg.soon)return{k:'soon',st,label:'ใกล้กำหนด',note:d===0?(ref.getTime()===today.getTime()?'ครบกำหนดวันนี้':'ครบกำหนดวันนั้น'):`เหลือ ${d} ${U}`};
+  return{k:'ontrack',st,label:'ตามแผน',note:`เหลือ ${d} ${U}`};
+}
+function setRef(d){ref=d>today?today:d;firstScroll=true;render()}
+const vis=()=>tasks.filter(t=>!t.created||parse(t.created)<=ref);
+function counts(){const V=vis();const c={all:V.length,ontrack:0,soon:0,overdue:0,completed:0};V.forEach(t=>c[calc(t).k]++);return c}
+
+/* ---------- Sidebar + headline ---------- */
+function renderSide(){
+  const c=counts();
+  const tl=[['all','ทั้งหมด','#64748b','<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'],
+    ['ontrack','กำลังทำ',COL.ontrack,'<path d="M5 12h14M13 6l6 6-6 6"/>'],
+    ['soon','ใกล้กำหนด',COL.soon,'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>'],
+    ['overdue','ล่าช้า',COL.overdue,'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/>'],
+    ['completed','เสร็จแล้ว',COL.completed,'<path d="M5 12.5l4.5 4.5L19 7.5"/>']];
+  $('tiles').innerHTML=tl.map(([k,l,col,p])=>`<button class="tile ${fStatus===k?'on':''}" data-f="${k}" style="--c:${col}${k==='overdue'&&c.overdue?';background:color-mix(in srgb,'+col+' 8%,var(--card))':''}">
+    <span class="ti"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px">${p}</svg></span>
+    <span><span class="block font-s text-[24px] leading-none font-semibold">${c[k]}</span><span class="block text-[13px] muted mt-1">${l}</span></span></button>`).join('');
+  $('tiles').querySelectorAll('button').forEach(b=>b.onclick=()=>{fStatus=b.dataset.f;render()});
+
+  syncPeople();const ow={};vis().forEach(t=>ow[t.owner]=(ow[t.owner]||0)+1);
+  if(fOwner&&!cfg.people.includes(fOwner))fOwner='';
+  const owners=cfg.people.slice().sort((a,b)=>a.localeCompare(b,'th'));
+  $('ownerList').innerHTML=owners.map(o=>`<option value="${esc(o)}">`).join('');
+  const grp='<svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 10a4 4 0 100-8 4 4 0 000 8z"/></svg>';
+  $('navOwner').innerHTML=['',...owners].map(o=>`<button class="nav ${fOwner===o?'on':''}" data-o="${esc(o)}">
+    <span class="av sm" style="background:${o?avc(o):'var(--muted)'}">${o?esc(ini(o)):grp}</span>${o?esc(o):'ทุกคน'}<span class="n">${o?(ow[o]||0):vis().length}</span></button>`).join('');
+  $('navOwner').querySelectorAll('button').forEach(b=>b.onclick=()=>{fOwner=b.dataset.o;render()});
+  if(document.activeElement!==$('soonInput'))$('soonInput').value=cfg.soon;
+
+  const past=ref.getTime()!==today.getTime();
+  $('dateTxt').innerHTML=ref.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+
+    (past?' <span class="chip" style="background:color-mix(in srgb,#f5a524 20%,transparent);color:var(--ta);margin-left:6px">ย้อนดูสถานะ ณ วันนี้ในอดีต</span>':'');
+  $('dRef').max=iso(today);$('dRef').value=iso(ref);$('dNext').disabled=!past;
+  let h;
+  if(!c.all)h='ยังไม่มีงานในทามไลน์';
+  else if(c.overdue||c.soon){const p=[];if(c.overdue)p.push(`${c.overdue} งานล่าช้า`);if(c.soon)p.push(`${c.soon} งานใกล้ครบกำหนด`);h=p.join(' และ ')}
+  else h=c.completed===c.all?'เสร็จครบทุกงานแล้ว':'ทุกงานเป็นไปตามแผน';
+  $('headTxt').textContent=h;
+  $('headSub').textContent=c.all?`จากทั้งหมด ${c.all} งาน เสร็จแล้ว ${c.completed} งาน`:'เพิ่มงานแรกเพื่อเริ่มติดตาม';
+
+  /* วงแหวนสร้างครั้งเดียว แล้วอัปเดตค่า เพื่อให้ส่วนโค้งและสีเลื่อน/เปลี่ยนแบบเคลื่อนไหว */
+  const C=2*Math.PI*40;let off=0;const KS=['completed','ontrack','soon','overdue'];
+  if(!$('ring').firstChild){
+    $('ring').innerHTML=`<svg viewBox="0 0 100 100" width="108" height="108"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--line)" stroke-width="11"/>${KS.map(k=>`<circle class="rseg" data-k="${k}" cx="50" cy="50" r="40" fill="none" stroke="${COL[k]}" stroke-width="11" transform="rotate(-90 50 50)" style="stroke-dasharray:0 ${C};stroke-dashoffset:0;opacity:0"/>`).join('')}</svg>
+      <div class="ringtxt"><span id="ringPct" class="font-s text-[23px] font-semibold">0%</span><span class="text-xs muted">เสร็จแล้ว</span></div>`;
+    void $('ring').offsetWidth;
+  }
+  KS.forEach(k=>{const len=c.all?c[k]/c.all*C:0;const el=$('ring').querySelector(`[data-k="${k}"]`);
+    el.style.strokeDasharray=`${len?Math.max(len-2.5,0.5):0} ${C}`;el.style.strokeDashoffset=-off;el.style.opacity=len?1:0;off+=len});
+  countTo($('ringPct'),c.all?Math.round(c.completed/c.all*100):0);
+}
+function countTo(el,to){
+  const from=parseInt(el.dataset.v||'0',10);el.dataset.v=to;
+  cancelAnimationFrame(el._r);
+  if(from===to){el.textContent=to+'%';return}
+  const t0=performance.now(),D=700;
+  const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e)+'%';if(p<1)el._r=requestAnimationFrame(step)};
+  el._r=requestAnimationFrame(step);
+}
+const lastState={};
+
+/* ---------- Board ---------- */
+let collapsed=false;try{collapsed=localStorage.getItem('timeline-checker-panel')==='1'}catch(e){}
+const IC_COLL='<svg class="ic" viewBox="0 0 24 24"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg>';
+const IC_EXP='<svg class="ic" viewBox="0 0 24 24"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg>';
+function renderBoard(){
+  const q=$('q').value.trim().toLowerCase();
+  const V=vis();
+  const list=V.filter(t=>(fStatus==='all'||calc(t).k===fStatus)&&(!fOwner||t.owner===fOwner)&&(fPrio==='all'||(t.prio||'medium')===fPrio)&&(!q||t.name.toLowerCase().includes(q)||t.owner.toLowerCase().includes(q)||(t.note||'').toLowerCase().includes(q)))
+    .sort((a,b)=>{
+      if(sortBy==='end')return a.end.localeCompare(b.end)||a.start.localeCompare(b.start);
+      if(sortBy==='prio')return (PRIO_RANK[a.prio||'medium']-PRIO_RANK[b.prio||'medium'])||a.end.localeCompare(b.end);
+      if(sortBy==='owner')return a.owner.localeCompare(b.owner,'th')||a.start.localeCompare(b.start);
+      return a.start.localeCompare(b.start)||a.end.localeCompare(b.end);
+    });
+  const empty=(a,b)=>`<div class="p-16 text-center"><div class="font-s text-lg font-semibold">${a}</div><p class="muted text-sm mt-1.5">${b}</p></div>`;
+  if(!V.length){$('board').innerHTML=empty(tasks.length?'ยังไม่มีงานในวันที่เลือก':'ยังไม่มีงานในทามไลน์','กด “เพิ่มงานใหม่” หรือนำเข้าไฟล์ Excel / CSV เพื่อเริ่มติดตาม');return}
+  if(!list.length){$('board').innerHTML=empty('ไม่พบงานที่ตรงกับตัวกรอง','ลองเปลี่ยนคำค้นหา หรือเลือก “ทั้งหมด” / “ทุกคน”');return}
+
+  LW=collapsed?68:Math.max(480,Math.min(560,Math.round($('board').clientWidth*0.38)));
+  let min=ref,max=today;
+  V.forEach(t=>{const s=parse(t.start),e=parse(t.end);if(s<min)min=s;if(e>max)max=e});
+  min=addD(min,-3);max=addD(max,7);
+  const n=diff(max,min)+1, W=n*px, ROW=66;
+  const days=[...Array(n)].map((_,i)=>addD(min,i));
+
+  const months=[];days.forEach(d=>{const k=d.getFullYear()+'-'+d.getMonth();const m=months[months.length-1];
+    if(m&&m.k===k)m.n++;else months.push({k,n:1,d})});
+  const mRow=months.map(m=>`<div class="shrink-0 px-3 text-[13px] font-semibold overflow-hidden whitespace-nowrap" style="width:${m.n*px}px;line-height:30px;border-left:1px solid var(--line)">${m.d.toLocaleDateString('th-TH',{month:'long',year:'numeric'})}</div>`).join('');
+  const dRow=days.map(d=>{const t=d.getTime()===ref.getTime(),rt=d.getTime()===today.getTime()&&!t;
+    const show=px>=22||d.getDate()===1||d.getDate()%5===0;
+    return `<div class="shrink-0 grid place-items-center text-[13px] muted" style="width:${px}px;height:30px">${t?`<span class="today-n">${d.getDate()}</span>`:rt?`<span class="real-n" title="วันนี้">${d.getDate()}</span>`:(show?d.getDate():'')}</div>`}).join('');
+
+  let ov='';
+  days.forEach((d,i)=>{
+    if(d.getDay()===0||d.getDay()===6)ov+=`<div style="position:absolute;top:0;bottom:0;left:${i*px}px;width:${px}px;background:var(--wk)"></div>`;
+    if(d.getDate()===1&&i>0)ov+=`<div style="position:absolute;top:0;bottom:0;left:${i*px}px;width:1px;background:var(--line)"></div>`});
+  todayXs=diff(ref,min)*px+px/2;
+  ov+=`<div style="position:absolute;top:0;bottom:0;left:${diff(ref,min)*px}px;width:${px}px;background:var(--today)"></div>`;
+
+  const states={};
+  const rows=list.map((t,i)=>{
+    const s=calc(t),sd=parse(t.start),ed=parse(t.end),col=COL[s.k],p=t.prio||'medium';
+    const dur=diff(ed,sd)+1, left=diff(sd,min)*px, w=Math.max(dur*px,px);
+    const elT=s.k==='completed'?1:s.st==='notstarted'?0:Math.max(0,Math.min(1,(diff(ref,sd)+1)/dur));
+    const hasP=t.pct!=null&&s.k!=='completed'&&s.st!=='notstarted'&&ref.getTime()===today.getTime();
+    const el=hasP?Math.max(0,Math.min(1,t.pct/100)):elT;
+    const risk=hasP&&s.k!=='overdue'&&elT-el>0.25;
+    const riskTag=risk?'<span class="prio-badge" style="background:color-mix(in srgb,#f5a524 24%,transparent);color:var(--ta)" title="เวลาผ่านไปมากกว่าความคืบหน้า">เสี่ยง</span>':'';
+    const lateD=s.k==='overdue'?diff(ref,ed):0, lateW=lateD*px+px/2;
+    states[t.id]={k:s.k,el};
+    const pctLbl=hasP&&!lateD?`<div class="lt" style="left:${left+w+16}px;color:var(--muted)">${t.pct}%</div>`:'';
+    const tip=`${t.name} [${PRIO_TH[p]}]\n${fmtF(sd)} – ${fmtF(ed)}\n${s.label}${s.k==='completed'?'':' ('+s.note+')'}${t.note?'\nหมายเหตุ: '+t.note:''}\n(ลากซ้าย-ขวาเพื่อเลื่อนวัน หรือคลิกเพื่อแก้ไข)`;
+    const pTag=p==='high'?`<span class="prio-badge" style="background:color-mix(in srgb,#d8393b 15%,transparent);color:var(--tr)">สูง</span>`:p==='low'?`<span class="prio-badge" style="background:var(--hdr);color:var(--muted)">ต่ำ</span>`:'';
+    return `<div class="row group flex${i%2?' alt':''}${sel.has(t.id)?' sel':''}" data-id="${t.id}" style="height:${ROW}px;--c:${col};--tx:var(${TX[s.k]})">
+      <div class="sticky-l shrink-0 flex items-center gap-2.5 pl-3 pr-3" style="width:${LW}px;border-left:4px solid var(--c)">
+        ${collapsed?`<div class="av mx-auto" style="width:34px;height:34px;font-size:14px;background:${avc(t.owner)}" data-tip="${esc(t.name+'\n'+t.owner+' · '+(s.k==='completed'?'เสร็จสิ้น':s.note))}">${esc(ini(t.owner))}</div>`:`
+        <input type="checkbox" class="rowchk" data-id="${t.id}" ${sel.has(t.id)?'checked':''} aria-label="เลือกงาน" style="accent-color:var(--accent);width:16px;height:16px;flex-shrink:0;cursor:pointer">
+        <div class="av" style="width:32px;height:32px;font-size:14px;background:${avc(t.owner)}" title="${esc(t.owner)}">${esc(ini(t.owner))}</div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span class="text-[16px] font-medium truncate" data-tip="${esc(t.name)}" data-trunc="1">${esc(t.name)}</span>
+            ${pTag}${riskTag}
+          </div>
+          <div class="text-[13.5px] muted truncate mt-0.5" data-tip="${esc(t.owner+(t.note?' · '+t.note:''))}" data-trunc="1">${esc(t.owner)}${t.note?` · <span class="opacity-80">${esc(t.note)}</span>`:''}</div>
+        </div>
+        <div class="shrink-0 text-[13.5px] leading-snug" style="width:78px"><div class="muted">${fmtS(sd)}</div><div>– ${fmtS(ed)}</div></div>
+        <div class="shrink-0 leading-snug" style="width:112px"><span class="chip" style="background:color-mix(in srgb,var(--c) 17%,transparent);color:var(--tx)">${s.k==='completed'?'✓ ':''}${esc(s.note)}</span>
+          <div class="text-[12.5px] muted mt-1 pl-0.5">${s.k==='completed'?'&nbsp;':STAT_TH[s.st]}</div></div>
+        <div class="absolute right-2 top-1/2 -translate-y-1/2 flex rounded-xl px-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity" style="background:var(--rb);box-shadow:0 2px 10px -2px rgba(0,0,0,.25),0 0 0 1px var(--line)">
+          <button data-edit="${t.id}" class="ib" title="แก้ไข" aria-label="แก้ไข">${IC_EDIT}</button>
+          <button data-dup="${t.id}" class="ib" title="ทำสำเนา" aria-label="ทำสำเนา">${IC_DUP}</button>
+          <button data-del="${t.id}" class="ib ib-del" title="ลบ" aria-label="ลบ">${IC_DEL}</button></div>`}
+      </div>
+      <div class="tl relative shrink-0" style="width:${W}px">
+        <div class="bw" data-bar="${t.id}" data-tip="${esc(tip)}" style="left:${left}px;width:${w}px"><i class="trk"></i><i class="fl" style="width:${el*100}%"></i><i class="dm"></i></div>
+        ${pctLbl}${lateD?`<div class="ext" style="left:${left+w+10}px;width:${Math.max(lateW-10,0)}px"></div>${lateW>=110?`<div class="lt" style="left:${left+w+18}px">${s.note}</div>`:''}`:''}
+      </div></div>`}).join('');
+
+  const _sl=$('board').scrollLeft,_st=$('board').scrollTop;
+  $('board').innerHTML=`<div class="relative" style="width:${LW+W}px">
+    <div class="sticky top-0 z-20 flex" style="height:${HH}px;background:var(--hdr);border-bottom:1px solid var(--line)">
+      <div class="sticky-l shrink-0 flex items-center gap-2.5 pl-3 pr-3 text-[14px] font-semibold muted" style="width:${LW}px;background:var(--hdr);border-left:4px solid transparent">
+        ${collapsed?`<button id="panelToggle" class="ib mx-auto" data-tip="แสดงรายการงาน" aria-label="แสดงรายการงาน">${IC_EXP}</button>`:`
+        <input type="checkbox" id="selAll" aria-label="เลือกทั้งหมด" style="accent-color:var(--accent);width:16px;height:16px;flex-shrink:0;cursor:pointer"><div style="width:32px"></div><div class="flex-1">งานและผู้รับผิดชอบ</div><div style="width:78px">กำหนด</div><div style="width:112px">สถานะ</div>
+        <button id="panelToggle" class="ib" data-tip="ซ่อนรายการงาน (ขยายไทม์ไลน์)" aria-label="ซ่อนรายการงาน">${IC_COLL}</button>`}</div>
+      <div class="shrink-0" style="width:${W}px"><div class="flex">${mRow}</div><div class="flex">${dRow}</div></div>
+    </div>
+    <div style="position:absolute;z-index:3;pointer-events:none;left:${LW}px;top:${HH}px;bottom:0;width:${W}px">${ov}</div>
+    <div class="absolute pointer-events-none" style="z-index:6;left:${LW+todayXs-1}px;top:${HH}px;bottom:0;width:2px;background:#d8393b"></div>
+    ${rows}</div>`;
+
+  $('panelToggle').onclick=()=>{collapsed=!collapsed;try{localStorage.setItem('timeline-checker-panel',collapsed?'1':'0')}catch(e){}renderBoard()};
+
+  /* อนิเมชั่นเปลี่ยนสีสถานะ + แถบความคืบหน้า: ตั้งค่าเดิมก่อน แล้วค่อยเปลี่ยนเป็นค่าใหม่ (งานใหม่เริ่มจาก 0) */
+  list.forEach(t=>{
+    const row=$('board').querySelector(`.row[data-id="${t.id}"]`);if(!row)return;
+    const cur=states[t.id],prev=lastState[t.id]||{k:cur.k,el:0},fl=row.querySelector('.fl');
+    if(prev.k!==cur.k||prev.el!==cur.el){
+      row.style.setProperty('--c',COL[prev.k]);row.style.setProperty('--tx',`var(${TX[prev.k]})`);
+      fl.style.width=(prev.el*100)+'%';
+      void row.offsetWidth;
+      row.style.setProperty('--c',COL[cur.k]);row.style.setProperty('--tx',`var(${TX[cur.k]})`);
+      fl.style.width=(cur.el*100)+'%';
+    }
+    lastState[t.id]=cur;
+  });
+
+  $('board').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openForm(b.dataset.edit));
+  $('board').querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{
+    const t=tasks.find(x=>x.id===b.dataset.dup);
+    if(t){tasks.push({...t,id:crypto.randomUUID(),name:t.name+' (สำเนา)',created:iso(today),done:t.status==='completed'?iso(today):undefined});save();render();toast('ทำสำเนางานเรียบร้อย')}
+  });
+  $('board').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    const t=tasks.find(x=>x.id===b.dataset.del);
+    if(t&&confirm(`ลบงาน “${t.name}” ใช่หรือไม่?`)){snap();tasks=tasks.filter(x=>x.id!==t.id);save();render();toast('ลบงานแล้ว',true)}});
+
+  // Drag-to-move Gantt bars (มี tooltip วันที่ใหม่, เลื่อนอัตโนมัติที่ขอบ, ส่วนต่อท้ายเลื่อนตามแถบ)
+  const bdEl=$('board');
+  let tip=document.getElementById('dragTip');
+  if(!tip){tip=document.createElement('div');tip.id='dragTip';document.body.appendChild(tip)}
+  bdEl.querySelectorAll('[data-bar]').forEach(bar=>{
+    bar.addEventListener('pointerdown',e=>{
+      if(e.button!==0)return;
+      const id=bar.dataset.bar, t=tasks.find(x=>x.id===id);if(!t)return;
+      const startX=e.clientX, startSL=bdEl.scrollLeft, origLeft=parseFloat(bar.style.left);
+      const mates=[...bar.parentElement.querySelectorAll('.ext,.lt')].map(el=>[el,parseFloat(el.style.left)]);
+      let moved=false, shiftDays=0, lastX=startX, lastY=e.clientY, raf=0;
+      bar.setPointerCapture(e.pointerId);
+      const place=off=>{bar.style.left=(origLeft+off)+'px';mates.forEach(([el,l])=>el.style.left=(l+off)+'px')};
+      const apply=()=>{
+        const dx=(lastX-startX)+(bdEl.scrollLeft-startSL);
+        if(!moved&&Math.abs(dx)<=4)return;
+        if(!moved){moved=true;bar.classList.add('dragging')}
+        shiftDays=Math.round(dx/px);place(shiftDays*px);
+        const ns=addD(parse(t.start),shiftDays), ne=addD(parse(t.end),shiftDays);
+        tip.textContent=`${fmtS(ns)} – ${fmtS(ne)}  (${shiftDays>0?'+':''}${shiftDays} วัน)`;
+        tip.style.display='block';tip.style.left=Math.min(innerWidth-230,lastX+16)+'px';tip.style.top=(lastY-44)+'px';
+      };
+      const loop=()=>{
+        const r=bdEl.getBoundingClientRect(), L=r.left+LW; let v=0;
+        if(lastX>r.right-60)v=Math.min(24,(lastX-(r.right-60))/2.5);
+        else if(lastX<L+60)v=-Math.min(24,((L+60)-lastX)/2.5);
+        if(v&&moved){bdEl.scrollLeft+=v;apply()}
+        raf=requestAnimationFrame(loop);
+      };
+      raf=requestAnimationFrame(loop);
+      const onMove=ev=>{lastX=ev.clientX;lastY=ev.clientY;apply()};
+      const finish=()=>{cancelAnimationFrame(raf);tip.style.display='none';bar.classList.remove('dragging');
+        bar.removeEventListener('pointermove',onMove);bar.removeEventListener('pointerup',onUp);bar.removeEventListener('pointercancel',onCancel)};
+      const onUp=()=>{
+        finish();
+        if(!moved){openForm(id);return}
+        if(shiftDays!==0){
+          snap();t.start=iso(addD(parse(t.start),shiftDays));
+          t.end=iso(addD(parse(t.end),shiftDays));
+          focusId=id;save();render();
+          toast(`เลื่อนกำหนดการ ${shiftDays>0?'+':''}${shiftDays} วัน (${fmtS(parse(t.start))} – ${fmtS(parse(t.end))})`,true);
+        }else place(0);
+      };
+      const onCancel=()=>{finish();place(0)};
+      bar.addEventListener('pointermove',onMove);
+      bar.addEventListener('pointerup',onUp);
+      bar.addEventListener('pointercancel',onCancel);
+    });
+  });
+
+  const bd2=$('board');
+  if(firstScroll){bd2.scrollLeft=Math.max(0,todayXs-260);firstScroll=false}
+  else{bd2.scrollLeft=Math.max(0,_sl+(lastMin&&lastPx===px?diff(lastMin,min)*px:0));bd2.scrollTop=_st}
+  lastMin=min;lastPx=px;
+  if(focusId){const f=focusId;focusId=null;revealRow(f)}
+}
+/* เลื่อนหน้าจอให้เห็นแถวที่เพิ่งแก้/ลากเสมอ และกะพริบไฮไลต์ */
+function revealRow(id){
+  const bd=$('board'),bar=bd.querySelector(`[data-bar="${id}"]`);if(!bar)return;
+  const row=bar.closest('.row'),hd=bd.querySelector('.sticky'),H=hd?hd.offsetHeight:56;
+  const x=LW+parseFloat(bar.style.left),w=parseFloat(bar.style.width);
+  const vl=bd.scrollLeft+LW,vr=bd.scrollLeft+bd.clientWidth;
+  if(Math.min(x+w,vr)-Math.max(x,vl)<Math.min(w,60))bd.scrollLeft=Math.max(0,x-LW-120);
+  const top=row.offsetTop,h=row.offsetHeight;
+  if(top<bd.scrollTop+H)bd.scrollTop=Math.max(0,top-H-6);
+  else if(top+h>bd.scrollTop+bd.clientHeight)bd.scrollTop=top+h-bd.clientHeight+6;
+  row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1900);
+}
+function render(){renderSide();renderBoard()}
+
+/* ---------- Form ---------- */
+function setFormStatus(v){formStatus=v;$('fStatusSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===v))}
+function setFormPrio(v){formPrio=v;$('fPrioSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===v))}
+$('fStatusSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>setFormStatus(b.dataset.s));
+$('fPrioSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>setFormPrio(b.dataset.p));
+
+function openForm(id){
+  editId=id||null;const t=tasks.find(x=>x.id===id);
+  $('dlgTitle').textContent=t?'แก้ไขงาน':'เพิ่มงาน';$('fErr').classList.add('hidden');
+  $('fName').value=t?t.name:'';$('fOwner').value=t?t.owner:'';
+  $('fStart').value=t?t.start:iso(today);$('fEnd').value=t?t.end:iso(addD(today,7));
+  $('fNote').value=t?(t.note||''):'';
+  pctTouched=false;$('fPct').value=t&&t.pct!=null?t.pct:0;$('fPctVal').textContent=$('fPct').value+'%';
+  setFormStatus(t?t.status:'notstarted');
+  setFormPrio(t?(t.prio||'medium'):'medium');
+  $('dlg').showModal();$('fName').focus();
+}
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const o={name:$('fName').value.trim(),owner:$('fOwner').value.trim(),start:$('fStart').value,end:$('fEnd').value,status:formStatus,prio:formPrio,note:$('fNote').value.trim()};
+  if(o.end<o.start){$('fErr').textContent='วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มต้น';$('fErr').classList.remove('hidden');return}
+  const old=editId?tasks.find(x=>x.id===editId):null;
+  o.pct=formStatus==='completed'?100:(formStatus==='notstarted'?undefined:((pctTouched||(old&&old.pct!=null))?+$('fPct').value:undefined));
+  o.done=formStatus!=='completed'?undefined:(old&&old.status==='completed'?old.done:iso(today));
+  snap();if(editId)Object.assign(tasks.find(x=>x.id===editId),o);else tasks.push({id:crypto.randomUUID(),created:iso(today),...o});
+  focusId=editId||tasks[tasks.length-1].id;save();$('dlg').close();render();
+  toast(editId?'บันทึกการแก้ไขแล้ว':'เพิ่มงานใหม่แล้ว',true);
+});
+$('cancelBtn').onclick=()=>$('dlg').close();
+$('addBtn').onclick=()=>openForm();
+$('helpBtn').onclick=()=>$('helpDlg').showModal();
+$('helpClose').onclick=()=>$('helpDlg').close();
+$('helpDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)$('helpDlg').close()});
+
+/* ---------- Import / Export / Backup ---------- */
+function fix(y,m,d){if(y>2400)y-=543;return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+function normDate(v){
+  v=String(v||'').trim();let m;
+  if(m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return fix(+m[1],+m[2],+m[3]);
+  if(m=v.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/))return fix(+m[3],+m[2],+m[1]);
+  return null;
+}
+function normStatus(v){v=String(v||'').toLowerCase();
+  if(/เสร็จ|complete|done|finish/.test(v))return'completed';
+  if(/กำลัง|progress|doing|ongoing/.test(v))return'inprogress';return'notstarted'}
+function normPrio(v){v=String(v||'').toLowerCase();
+  if(/สูง|high|urgent|ด่วน/.test(v))return'high';
+  if(/ต่ำ|low/.test(v))return'low';return'medium'}
+function pick(r,keys){for(const k in r){const kk=k.toLowerCase().trim();if(keys.some(x=>kk.includes(x)))return r[k]}return''}
+function parseCSV(text){
+  const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(cur);cur=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}
+    else cur+=c}
+  if(cur||row.length){row.push(cur);rows.push(row)}
+  const h=(rows.shift()||[]).map(x=>x.replace(/^\uFEFF/,''));
+  return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]||''])));
+}
+$('file').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;let recs=[];
+  try{
+    if(/\.csv$/i.test(f.name))recs=parseCSV(await f.text());
+    else{const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:false});
+      recs=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{raw:false,dateNF:'yyyy-mm-dd',defval:''})}
+  }catch(err){alert('อ่านไฟล์ไม่สำเร็จ: '+err.message);return}
+  let ok=0,bad=0;
+  recs.forEach(r=>{
+    const name=String(pick(r,['ชื่องาน','งาน','name','task','title'])).trim();
+    const owner=String(pick(r,['ผู้รับผิดชอบ','owner','assign','responsible'])).trim();
+    const start=normDate(pick(r,['เริ่ม','start'])),end=normDate(pick(r,['สิ้นสุด','กำหนด','end','due','deadline']));
+    if(!name||!start||!end||end<start){bad++;return}
+    const prio=normPrio(pick(r,['สำคัญ','priority','prio']));
+    const note=String(pick(r,['หมายเหตุ','รายละเอียด','note','desc'])).trim();
+    tasks.push({id:crypto.randomUUID(),name,owner:owner||'-',start,end,status:normStatus(pick(r,['สถานะ','status'])),prio,note});ok++;
+  });
+  e.target.value='';save();render();
+  alert(`นำเข้าสำเร็จ ${ok} รายการ`+(bad?`\nข้าม ${bad} รายการที่ข้อมูลไม่ครบหรือวันที่ไม่ถูกต้อง`:''));
+});
+
+$('tplBtn').onclick=()=>{
+  const sample=[
+    {'ชื่องาน':'สำรวจความต้องการระบบ','ผู้รับผิดชอบ':'สมชาย','ความสำคัญ':'สูง','วันที่เริ่มต้น':iso(today),'วันที่สิ้นสุด':iso(addD(today,5)),'สถานะ':'กำลังดำเนินการ','หมายเหตุ':'สัมภาษณ์ผู้ใช้ 3 แผนก'},
+    {'ชื่องาน':'ออกแบบหน้าจอ UI','ผู้รับผิดชอบ':'มานี','ความสำคัญ':'ปกติ','วันที่เริ่มต้น':iso(addD(today,3)),'วันที่สิ้นสุด':iso(addD(today,10)),'สถานะ':'ยังไม่เริ่ม','หมายเหตุ':''}
+  ];
+  const ws=XLSX.utils.json_to_sheet(sample);
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'Timeline_Template');
+  XLSX.writeFile(wb,'timeline-template.xlsx');
+  toast('ดาวน์โหลดไฟล์ตัวอย่างแล้ว');
+};
+
+$('exportXlsxBtn').onclick=()=>{
+  const rows=tasks.map(t=>({
+    'ชื่องาน':t.name,
+    'ผู้รับผิดชอบ':t.owner,
+    'ความสำคัญ':PRIO_TH[t.prio||'medium'],
+    'วันที่เริ่มต้น':t.start,
+    'วันที่สิ้นสุด':t.end,
+    'สถานะ':STAT_TH[t.status],
+    'ผลการประเมินวันนี้':calc(t).note,
+    'หมายเหตุ':t.note||''
+  }));
+  const ws=XLSX.utils.json_to_sheet(rows);
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'Timeline_Report');
+  XLSX.writeFile(wb,`timeline-report-${iso(today)}.xlsx`);
+  toast('ส่งออกรายงาน Excel เรียบร้อย');
+};
+
+$('backupBtn').onclick=()=>{
+  const payload={version:2,exportedAt:new Date().toISOString(),cfg,tasks};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  a.download=`timeline-backup-${iso(today)}.json`;a.click();URL.revokeObjectURL(a.href);
+  toast('สำรองข้อมูล JSON เรียบร้อย');
+};
+
+$('restoreFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const data=JSON.parse(await f.text());
+    if(!Array.isArray(data.tasks))throw new Error('โครงสร้างไฟล์ไม่ถูกต้อง');
+    if(!confirm(`พบข้อมูล ${data.tasks.length} งาน ต้องการแทนที่ข้อมูลปัจจุบันหรือไม่?`))return;
+    tasks=data.tasks;
+    if(data.cfg)cfg=data.cfg;cfg.hol=cfg.hol||[];
+    save();render();toast('กู้คืนข้อมูลสำเร็จ');
+  }catch(err){alert('กู้คืนไม่สำเร็จ: '+err.message)}
+  e.target.value='';
+});
+
+$('clearBtn').onclick=()=>{if(confirm('ล้างข้อมูลงานทั้งหมดหรือไม่? การกระทำนี้ย้อนกลับไม่ได้')){snap();tasks=[];save();render();toast('ล้างข้อมูลทั้งหมดแล้ว',true)}};
+
+/* ---------- Hover tooltip (ชื่อเต็ม / รายละเอียดแถบ) ---------- */
+(()=>{
+  const tip=document.createElement('div');tip.className='tip';document.body.appendChild(tip);
+  const board=$('board');
+  const hide=()=>tip.classList.remove('show');
+  const place=e=>{
+    const w=tip.offsetWidth,h=tip.offsetHeight;
+    let x=e.clientX+14,y=e.clientY+18;
+    if(x+w>innerWidth-8)x=Math.max(8,e.clientX-w-14);
+    if(y+h>innerHeight-8)y=Math.max(8,e.clientY-h-14);
+    tip.style.left=x+'px';tip.style.top=y+'px';
+  };
+  board.addEventListener('mouseover',e=>{
+    const el=e.target.closest('[data-tip]');
+    if(!el||(el.dataset.trunc&&el.scrollWidth<=el.clientWidth)){hide();return}
+    tip.textContent=el.dataset.tip;tip.classList.add('show');place(e);
+  });
+  board.addEventListener('mousemove',e=>{if(tip.classList.contains('show'))place(e)});
+  board.addEventListener('mouseleave',hide);
+  board.addEventListener('pointerdown',hide);
+  board.addEventListener('scroll',hide);
+})();
+
+/* ---------- Controls ---------- */
+$('q').oninput=renderBoard;
+$('sortSel').onchange=e=>{sortBy=e.target.value;renderBoard()};
+$('prioSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  fPrio=b.dataset.p;$('prioSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderBoard()});
+$('zoomSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  px=+b.dataset.z;$('zoomSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));firstScroll=true;renderBoard()});
+$('todayBtn').onclick=()=>{if(ref.getTime()!==today.getTime())setRef(today);else $('board').scrollTo({left:Math.max(0,todayXs-260),behavior:'smooth'})};
+$('dPrev').onclick=()=>setRef(addD(ref,-1));
+$('dNext').onclick=()=>setRef(addD(ref,1));
+$('dRef').addEventListener('change',e=>{if(e.target.value)setRef(parse(e.target.value))});
+const inp=$('soonInput');
+inp.addEventListener('input',()=>{const v=parseInt(inp.value,10);if(v>=1&&v<=365){cfg.soon=v;save();render()}});
+inp.addEventListener('focus',()=>inp.select());
+inp.addEventListener('blur',()=>{inp.value=cfg.soon});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')inp.blur()});
+inp.addEventListener('wheel',e=>e.target.blur(),{passive:true});
+const bump=d=>{cfg.soon=Math.max(1,Math.min(365,cfg.soon+d));save();render()};
+$('soonDec').onclick=()=>bump(-1);$('soonInc').onclick=()=>bump(1);
+
+/* ---------- Theme ---------- */
+const THEMES=[
+ {id:'lagoon',name:'ลากูน',h:175,s:24,a:['#0f766e','#2dd4bf']},
+ {id:'navy',name:'น้ำเงินหมึก',h:222,s:26,a:['#2f4fb8','#8ea6ff']},
+ {id:'plum',name:'ม่วงพลัม',h:310,s:20,a:['#9d2f86','#e879d0']},
+ {id:'graphite',name:'กราไฟต์',h:210,s:6,a:['#3f4b5b','#a5b4c8']},
+ {id:'oak',name:'โอ๊ค',h:32,s:24,a:['#a15c1a','#f0a65a']}];
+let pref={theme:'lagoon',mode:'auto'};
+try{Object.assign(pref,JSON.parse(localStorage.getItem(TKEY))||{})}catch(e){}
+const mq=window.matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){
+  const T=THEMES.find(x=>x.id===pref.theme)||THEMES[0];
+  const dark=pref.mode==='dark'||(pref.mode==='auto'&&mq.matches);
+  const h=T.h,s=T.s,v=dark?{
+    '--ink':`hsl(${h},${s+6}%,92%)`,'--muted':`hsl(${h},${Math.max(s-8,6)}%,64%)`,'--line':`hsl(${h},${s}%,20%)`,'--card':`hsl(${h},${s}%,11%)`,
+    '--bg':`hsl(${h},${s+4}%,7.5%)`,'--hdr':`hsl(${h},${s}%,14%)`,'--hover':`hsl(${h},${s}%,15.5%)`,'--on':'#071410',
+    '--wk':'rgba(148,163,184,.07)','--today':'rgba(248,113,113,.12)','--accent':T.a[1],'--tg':'#4ade80','--tb':'#8aa4ff','--ta':'#fbbf24','--tr':'#f87171'
+  }:{
+    '--ink':`hsl(${h},${s+14}%,11%)`,'--muted':`hsl(${h},${Math.max(s-10,6)}%,38%)`,'--line':`hsl(${h},${s}%,88%)`,'--card':'#fff',
+    '--bg':`hsl(${h},${s}%,96%)`,'--hdr':`hsl(${h},${s}%,97%)`,'--hover':`hsl(${h},${s}%,96.5%)`,'--on':'#fff',
+    '--wk':'rgba(100,116,139,.07)','--today':'rgba(216,57,59,.07)','--accent':T.a[0],'--tg':'#15803d','--tb':'#1d4ed8','--ta':'#a85d00','--tr':'#b91c1c'};
+  const r=document.documentElement;
+  for(const k in v)r.style.setProperty(k,v[k]);
+  r.style.colorScheme=dark?'dark':'light';
+  $('swatches').innerHTML=THEMES.map(x=>`<button class="sw ${x.id===T.id?'on':''}" data-t="${x.id}" title="${x.name}" aria-label="${x.name}"><i style="background:${x.a[dark?1:0]}"></i></button>`).join('');
+  $('swatches').querySelectorAll('button').forEach(b=>b.onclick=()=>{pref.theme=b.dataset.t;saveTheme();applyTheme()});
+  $('modeSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===pref.mode));
+}
+function saveTheme(){try{localStorage.setItem(TKEY,JSON.stringify(pref))}catch(e){}}
+$('modeSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{pref.mode=b.dataset.m;saveTheme();applyTheme()});
+mq.addEventListener('change',()=>{if(pref.mode==='auto')applyTheme()});
+
+applyTheme();
+load();
+render();
+/* เปิดอนิเมชั่นเปลี่ยนสีธีมหลังโหลดครั้งแรกเสร็จ เพื่อไม่ให้เฟดตอนเปิดหน้า */
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
+
+/* ================= ฟีเจอร์เพิ่มเติม ================= */
+var pctTouched=false, undoStack=[];
+$('fPct').oninput=()=>{pctTouched=true;$('fPctVal').textContent=$('fPct').value+'%'};
+
+/* เลิกทำ (Undo) */
+function snap(){undoStack.push(JSON.stringify({t:tasks,p:cfg.people||[]}));if(undoStack.length>30)undoStack.shift()}
+function undo(){if(!undoStack.length){toast('ไม่มีรายการให้เลิกทำ');return}const o=JSON.parse(undoStack.pop());tasks=o.t;cfg.people=o.p;save();render();renderPeople();toast('เลิกทำแล้ว')}
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();undo()}});
+
+/* วันทำการและวันหยุด */
+const isWork=d=>d.getDay()!==0&&d.getDay()!==6&&!(cfg.hol||[]).includes(iso(d));
+function wdiff(a,b){let n=0;
+  if(b>=a){for(let d=addD(a,1);d<=b;d=addD(d,1))if(isWork(d))n++;return n}
+  for(let d=addD(b,1);d<=a;d=addD(d,1))if(isWork(d))n++;return -n}
+function renderHol(){
+  const h=(cfg.hol||[]).slice().sort();$('holN').textContent=h.length;
+  $('holList').innerHTML=h.length?h.map(x=>`<span style="display:inline-flex;gap:8px;align-items:center;padding:3px 6px 3px 12px;border-radius:999px;background:var(--hdr);border:1px solid var(--line);font-size:13px">${fmtF(parse(x))}<button type="button" data-h="${x}" aria-label="ลบวันหยุด" style="width:20px;height:20px;border-radius:50%;color:var(--muted)">×</button></span>`).join(''):'<span class="text-sm muted">ยังไม่มีวันหยุดที่เพิ่ม</span>';
+  $('holList').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{cfg.hol=cfg.hol.filter(x=>x!==b.dataset.h);save();renderHol();render()})}
+$('wdChk').onchange=()=>{cfg.wd=$('wdChk').checked;save();render();toast(cfg.wd?'นับเฉพาะวันทำการแล้ว':'นับตามวันปฏิทินแล้ว')};
+$('holBtn').onclick=()=>$('holDlg').showModal();
+$('holClose').onclick=()=>$('holDlg').close();
+$('holAdd').onclick=()=>{const v=$('holDate').value;if(!v)return;cfg.hol=[...new Set([...(cfg.hol||[]),v])].sort();$('holDate').value='';save();renderHol();render()};
+
+/* แจ้งเตือน */
+function setNotifBtn(){const b=$('notifBtn');if(!('Notification' in window)){b.style.display='none';return}
+  b.textContent=Notification.permission==='granted'?'แจ้งเตือนเบราว์เซอร์: เปิดอยู่':'เปิดแจ้งเตือนเบราว์เซอร์'}
+$('notifBtn').onclick=async()=>{try{const r=await Notification.requestPermission();setNotifBtn();
+  toast(r==='granted'?'เปิดแจ้งเตือนแล้ว จะเตือนเมื่อเปิดหน้านี้':'เบราว์เซอร์ไม่อนุญาตการแจ้งเตือน')}catch(e){toast('เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน')}};
+function notifyDue(){
+  const c=counts(),n=c.overdue+c.soon;if(!n)return;
+  const msg=`ล่าช้า ${c.overdue} งาน, ใกล้กำหนด ${c.soon} งาน`;
+  setTimeout(()=>toast('วันนี้ต้องติดตาม: '+msg),700);
+  try{if('Notification' in window&&Notification.permission==='granted'&&localStorage.getItem('tc-notified')!==iso(today)){
+    new Notification('Timeline Checker',{body:msg});localStorage.setItem('tc-notified',iso(today))}}catch(e){}}
+
+/* ส่งออกปฏิทิน .ics */
+$('icsBtn').onclick=()=>{
+  const ymd=d=>iso(d).replace(/-/g,'');
+  const esc2=x=>String(x||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+  const fold=l=>l.length<=24?l:(l.match(/.{1,24}/gu)||[l]).join('\r\n ');
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Timeline Checker//TH','CALSCALE:GREGORIAN','X-WR-CALNAME:Timeline Checker'];
+  tasks.forEach(t=>L.push('BEGIN:VEVENT',`UID:${t.id}@timeline-checker`,`DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${ymd(parse(t.start))}`,`DTEND;VALUE=DATE:${ymd(addD(parse(t.end),1))}`,
+    fold('SUMMARY:'+esc2(`${t.name} (${t.owner})`)),
+    fold('DESCRIPTION:'+esc2(`กำหนดส่ง ${fmtF(parse(t.end))} สถานะ ${STAT_TH[t.status]}${t.pct!=null?' คืบหน้า '+t.pct+'%':''}${t.note?'\n'+t.note:''}`)),'END:VEVENT'));
+  L.push('END:VCALENDAR');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar;charset=utf-8'}));
+  a.download=`timeline-${iso(today)}.ics`;a.click();URL.revokeObjectURL(a.href);toast(`ส่งออกปฏิทิน ${tasks.length} งานแล้ว`)};
+
+/* พิมพ์ / PDF */
+$('printBtn').onclick=()=>window.print();
+window.addEventListener('beforeprint',()=>{const c=$('board').firstElementChild;if(!c)return;
+  const w=parseFloat(c.style.width)||c.scrollWidth;c.dataset.z=c.style.zoom||'';c.style.zoom=Math.min(1,1000/w)});
+window.addEventListener('afterprint',()=>{const c=$('board').firstElementChild;if(c)c.style.zoom=c.dataset.z||''});
+
+cfg.hol=cfg.hol||[];$('wdChk').checked=!!cfg.wd;renderHol();setNotifBtn();render();notifyDue();
+
+/* ================= จัดการผู้รับผิดชอบ ================= */
+function syncPeople(){cfg.people=cfg.people||[];
+  tasks.forEach(t=>{if(t.owner&&t.owner!=='-'&&!cfg.people.includes(t.owner))cfg.people.push(t.owner)})}
+const taskCount=n=>tasks.filter(t=>t.owner===n).length;
+const byName=(a,b)=>a.localeCompare(b,'th');
+function addPerson(){
+  const name=$('pName').value.trim().replace(/\s+/g,' ');
+  if(!name)return;
+  if(name==='-'){$('pMsg').textContent='ชื่อนี้ใช้ไม่ได้';return}
+  syncPeople();
+  if(cfg.people.some(p=>p.toLowerCase()===name.toLowerCase())){$('pMsg').textContent=`มี “${name}” อยู่ในรายชื่อแล้ว`;return}
+  snap();cfg.people.push(name);logP(`เพิ่มผู้รับผิดชอบ “${name}”`);save();$('pName').value='';
+  $('pMsg').textContent=`เพิ่ม “${name}” แล้ว`;renderPeople();render();$('pName').focus();
+}
+function startRemove(name){
+  const n=taskCount(name);
+  if(!n){doRemove(name,null,0);return}
+  $('rmTitle').textContent=`นำ “${name}” ออก`;
+  $('rmDesc').textContent=`ยังมี ${n} งานที่ระบุชื่อคนนี้ เลือกคนที่จะรับช่วงต่อ หรือปล่อยเป็น “ไม่ระบุ” (แสดงเป็น -)`;
+  $('rmTo').innerHTML=cfg.people.filter(p=>p!==name).sort(byName).map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('')+'<option value="">ไม่ระบุผู้รับผิดชอบ</option>';
+  $('rmOk').dataset.name=name;$('rmDlg').showModal();
+}
+function doRemove(name,to,n){
+  snap();tasks.forEach(t=>{if(t.owner===name)t.owner=to||'-'});
+  cfg.people=cfg.people.filter(p=>p!==name);if(fOwner===name)fOwner='';
+  logP(`นำผู้รับผิดชอบ “${name}” ออก`);save();renderPeople();render();
+  $('pMsg').textContent=n?`นำ “${name}” ออกแล้ว ย้าย ${n} งานไปที่ ${to||'ไม่ระบุ'} (กด Ctrl+Z เพื่อเลิกทำ)`:`นำ “${name}” ออกแล้ว`;
+}
+$('peopleBtn').onclick=()=>{$('pMsg').textContent='';renderPeople();$('peopleDlg').showModal();$('pName').focus()};
+$('pClose').onclick=()=>$('peopleDlg').close();
+$('pAdd').onclick=addPerson;
+$('pName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPerson()}});
+$('rmCancel').onclick=()=>$('rmDlg').close();
+$('rmOk').onclick=()=>{const name=$('rmOk').dataset.name;doRemove(name,$('rmTo').value,taskCount(name));$('rmDlg').close()};
+['peopleDlg','rmDlg'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()}));
+syncPeople();render();
+
+/* ================= รอบนี้: ประวัติ, เลือกหลายงาน, เปลี่ยนชื่อ, สรุป, ภาระงาน, สถิติ ================= */
+const closeOnBackdrop=id=>$(id).addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+['sumDlg','wlDlg','stDlg','hsDlg'].forEach(closeOnBackdrop);
+[['sumClose','sumDlg'],['wlClose','wlDlg'],['stClose','stDlg'],['hsClose','hsDlg']].forEach(([b,d])=>$(b).onclick=()=>$(d).close());
+
+/* ---- 12) ประวัติการเปลี่ยนแปลง ---- */
+var HK='timeline-checker-hist', hist=[], prevStr=JSON.stringify(tasks);
+try{hist=JSON.parse(localStorage.getItem(HK))||[]}catch(e){}
+const FL={name:'ชื่องาน',owner:'ผู้รับผิดชอบ',start:'วันเริ่ม',end:'กำหนดส่ง',status:'สถานะ',pct:'ความคืบหน้า',note:'หมายเหตุ'};
+const fv=(k,v)=>v==null||v===''?'-':k==='status'?(STAT_TH[v]||v):k==='pct'?v+'%':(k==='start'||k==='end')?fmtF(parse(v)):String(v);
+function pushHist(arr){if(!arr.length)return;hist.push(...arr);if(hist.length>400)hist=hist.slice(-400);try{localStorage.setItem(HK,JSON.stringify(hist))}catch(e){}}
+function logP(text){pushHist([{ts:Date.now(),text}])}
+function diffLog(){
+  let prev;try{prev=JSON.parse(prevStr)}catch(e){prev=[]}
+  const pm=new Map(prev.map(t=>[t.id,t])),cm=new Map(tasks.map(t=>[t.id,t])),out=[];
+  tasks.forEach(t=>{const o=pm.get(t.id);
+    if(!o){out.push(`เพิ่มงาน “${t.name}” (${t.owner})`);return}
+    Object.keys(FL).forEach(k=>{if(JSON.stringify(o[k])!==JSON.stringify(t[k]))out.push(`“${t.name}” ${FL[k]}: ${fv(k,o[k])} → ${fv(k,t[k])}`)})});
+  prev.forEach(o=>{if(!cm.has(o.id))out.push(`ลบงาน “${o.name}” (${o.owner})`)});
+  const ts=Date.now();
+  if(out.length>8)pushHist([{ts,text:`เปลี่ยนแปลงหลายรายการพร้อมกัน (${out.length} รายการ)`,detail:out.slice(0,80)}]);
+  else pushHist(out.map(text=>({ts,text})));
+}
+const __save=save;
+save=function(){diffLog();__save();prevStr=JSON.stringify(tasks)};
+function renderHist(){
+  const L=hist.slice().reverse().slice(0,250);let day='';
+  $('hsBody').innerHTML=L.length?L.map(h=>{const d=new Date(h.ts),dk=d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    const head=dk!==day?`<div class="text-[13px] font-semibold muted pt-3 pb-1">${dk}</div>`:'';day=dk;
+    const tm=d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+    return head+`<div style="display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:14px"><span class="muted" style="width:44px;flex-shrink:0">${tm}</span><div class="flex-1">${h.detail?`<details><summary style="cursor:pointer">${esc(h.text)}</summary><div class="text-[13px] muted mt-1">${h.detail.map(esc).join('<br>')}</div></details>`:esc(h.text)}</div></div>`}).join(''):'<div class="text-sm muted py-6 text-center">ยังไม่มีประวัติการเปลี่ยนแปลง</div>';
+}
+$('hsBtn').onclick=()=>{renderHist();$('hsDlg').showModal()};
+$('hsClear').onclick=()=>{if(confirm('ล้างประวัติทั้งหมดหรือไม่?')){hist=[];try{localStorage.removeItem(HK)}catch(e){}renderHist()}};
+
+/* ---- 2) เลือกหลายงาน + แก้พร้อมกัน ---- */
+function updBulk(){
+  sel=new Set([...sel].filter(id=>tasks.some(t=>t.id===id)));
+  $('bulkN').textContent=sel.size;$('bulkBar').classList.toggle('on',sel.size>0);
+  document.querySelectorAll('.row[data-id]').forEach(r=>r.classList.toggle('sel',sel.has(r.dataset.id)));
+  const all=$('selAll');if(all){const c=[...document.querySelectorAll('.rowchk')];all.checked=c.length>0&&c.every(x=>x.checked);all.indeterminate=!all.checked&&c.some(x=>x.checked)}
+  if(document.activeElement!==$('bulkOwner'))$('bulkOwner').innerHTML='<option value="">ย้ายผู้รับผิดชอบไปให้…</option>'+cfg.people.slice().sort(byName).map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('')+'<option value="__none">ไม่ระบุ</option>';
+}
+const __render=render;
+render=function(){__render();updBulk()};
+$('board').addEventListener('change',e=>{const c=e.target;
+  if(c.classList&&c.classList.contains('rowchk')){c.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id);updBulk()}
+  else if(c.id==='selAll'){document.querySelectorAll('.rowchk').forEach(x=>{x.checked=c.checked;c.checked?sel.add(x.dataset.id):sel.delete(x.dataset.id)});updBulk()}});
+function bulk(fn,msg){if(!sel.size)return;snap();let n=0;tasks.forEach(t=>{if(sel.has(t.id)){fn(t);n++}});save();render();toast(`${msg} ${n} งาน`,true)}
+$('bulkStatus').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;
+  bulk(t=>{t.status=v;if(v==='completed'){t.pct=100;t.done=t.done||iso(today)}else{delete t.done;if(v==='notstarted')delete t.pct}},'เปลี่ยนสถานะ')};
+$('bulkOwner').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;bulk(t=>{t.owner=v==='__none'?'-':v},'ย้ายผู้รับผิดชอบ')};
+$('bulkShiftBtn').onclick=()=>{const d=parseInt($('bulkShift').value,10);if(!d){toast('ใส่จำนวนวัน เช่น 3 หรือ -2');return}
+  bulk(t=>{t.start=iso(addD(parse(t.start),d));t.end=iso(addD(parse(t.end),d))},`เลื่อนกำหนด ${d>0?'+':''}${d} วัน`);$('bulkShift').value=''};
+$('bulkDel').onclick=()=>{if(sel.size&&confirm(`ลบ ${sel.size} งานที่เลือกใช่หรือไม่?`)){snap();tasks=tasks.filter(t=>!sel.has(t.id));sel.clear();save();render();toast('ลบงานที่เลือกแล้ว',true)}};
+$('bulkClr').onclick=()=>{sel.clear();render()};
+
+/* ---- 4) เปลี่ยนชื่อผู้รับผิดชอบ ---- */
+var renaming=null;
+function renderPeople(){
+  syncPeople();
+  $('pList').innerHTML=cfg.people.slice().sort(byName).map(n=>{
+    const box='display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--hdr)';
+    if(renaming===n)return `<div style="${box}"><span class="av sm" style="background:${avc(n)}">${esc(ini(n))}</span><input id="renInput" class="field" style="height:34px" maxlength="40" value="${esc(n)}" aria-label="ชื่อใหม่"><button type="button" id="renOk" class="btn btn-primary" style="height:34px;padding:0 12px">บันทึก</button><button type="button" id="renNo" class="btn btn-ghost" style="height:34px;padding:0 12px">ยกเลิก</button></div>`;
+    return `<div style="${box}"><span class="av sm" style="background:${avc(n)}">${esc(ini(n))}</span><span class="flex-1 truncate">${esc(n)}</span>
+      <span class="text-xs muted">${taskCount(n)} งาน</span>
+      <button type="button" data-ren="${esc(n)}" class="ib" title="เปลี่ยนชื่อ" aria-label="เปลี่ยนชื่อ ${esc(n)}">${IC_EDIT}</button>
+      <button type="button" data-rm="${esc(n)}" class="ib ib-del" title="นำออก" aria-label="นำ ${esc(n)} ออก">${IC_DEL}</button></div>`}).join('')
+    ||'<div class="text-sm muted py-2">ยังไม่มีผู้รับผิดชอบ</div>';
+  $('pList').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>startRemove(b.dataset.rm));
+  $('pList').querySelectorAll('[data-ren]').forEach(b=>b.onclick=()=>{renaming=b.dataset.ren;renderPeople();$('renInput').focus();$('renInput').select()});
+  if(renaming&&$('renInput')){
+    $('renOk').onclick=()=>doRename(renaming,$('renInput').value);
+    $('renNo').onclick=()=>{renaming=null;renderPeople()};
+    $('renInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doRename(renaming,$('renInput').value)}else if(e.key==='Escape'){e.stopPropagation();renaming=null;renderPeople()}});
+  }
+}
+function doRename(old,nw){
+  nw=nw.trim().replace(/\s+/g,' ');
+  if(!nw||nw===old){renaming=null;renderPeople();return}
+  if(nw==='-'){$('pMsg').textContent='ชื่อนี้ใช้ไม่ได้';return}
+  if(cfg.people.some(p=>p!==old&&p.toLowerCase()===nw.toLowerCase())){$('pMsg').textContent=`มี “${nw}” อยู่ในรายชื่อแล้ว`;return}
+  snap();const n=taskCount(old);
+  tasks.forEach(t=>{if(t.owner===old)t.owner=nw});
+  cfg.people=cfg.people.map(p=>p===old?nw:p);if(fOwner===old)fOwner=nw;
+  logP(`เปลี่ยนชื่อผู้รับผิดชอบ “${old}” → “${nw}”`);save();renaming=null;
+  $('pMsg').textContent=`เปลี่ยนชื่อเป็น “${nw}” แล้ว (อัปเดต ${n} งาน, กด Ctrl+Z เพื่อเลิกทำ)`;renderPeople();render();
+}
+
+/* ---- 1) คัดลอกสรุปรายงาน ---- */
+function buildSummary(byOwner){
+  const V=vis().filter(t=>!fOwner||t.owner===fOwner),g={overdue:[],soon:[],ontrack:[],completed:[]};
+  V.forEach(t=>g[calc(t).k].push(t));
+  const d=ref.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+  const L=[`📋 สรุปสถานะงาน ณ ${d}${fOwner?' (เฉพาะ '+fOwner+')':''}`,
+    `ทั้งหมด ${V.length} งาน | เสร็จแล้ว ${g.completed.length} | กำลังทำ ${g.ontrack.length} | ใกล้กำหนด ${g.soon.length} | ล่าช้า ${g.overdue.length}`,''];
+  const sec=(title,arr)=>{if(!arr.length)return;L.push(`${title} (${arr.length})`);
+    const row=(t,own)=>{const s=calc(t);return `${own?'  ':''}• ${t.name}${own?'':' ('+t.owner+')'} ${s.note} กำหนด ${fmtS(parse(t.end))}`};
+    if(byOwner){const m={};arr.forEach(t=>(m[t.owner]=m[t.owner]||[]).push(t));Object.keys(m).sort(byName).forEach(o=>{L.push(` ${o}`);m[o].sort((a,b)=>a.end.localeCompare(b.end)).forEach(t=>L.push(row(t,1)))})}
+    else arr.slice().sort((a,b)=>a.end.localeCompare(b.end)).forEach(t=>L.push(row(t,0)));L.push('')};
+  sec('🔴 ล่าช้า',g.overdue);sec('🟡 ใกล้กำหนด',g.soon);
+  if(!g.overdue.length&&!g.soon.length)L.push('✅ ไม่มีงานล่าช้าหรือใกล้กำหนด');
+  return L.join('\n').trim();
+}
+const fillSum=()=>{$('sumTxt').value=buildSummary($('sumGrp').checked);$('sumMsg').textContent=''};
+$('sumBtn').onclick=()=>{fillSum();$('sumDlg').showModal()};
+$('sumGrp').onchange=fillSum;
+$('sumCopy').onclick=async()=>{
+  const t=$('sumTxt').value;
+  try{await navigator.clipboard.writeText(t)}catch(e){$('sumTxt').select();document.execCommand('copy')}
+  $('sumMsg').textContent='คัดลอกแล้ว นำไปวางใน LINE หรืออีเมลได้เลย';
+};
+
+/* ---- 6) ภาระงานต่อคน ---- */
+function renderWL(){
+  const cap=cfg.cap||4;$('wlCap').value=cap;
+  const st=new Date(today);st.setDate(st.getDate()-((st.getDay()+6)%7));
+  const weeks=[...Array(10)].map((_,i)=>addD(st,i*7));
+  const people=cfg.people.slice().sort(byName);if(tasks.some(t=>t.owner==='-'))people.push('-');
+  if(!people.length){$('wlBody').innerHTML='<div class="text-sm muted py-8 text-center">ยังไม่มีผู้รับผิดชอบ</div>';return}
+  const rows=people.map(p=>{
+    const mine=tasks.filter(t=>t.owner===p&&t.status!=='completed'),od=mine.filter(t=>calc(t).k==='overdue').length;
+    const cells=weeks.map(w=>{const we=addD(w,6),act=mine.filter(t=>parse(t.start)<=we&&parse(t.end)>=w),n=act.length;
+      const bg=n?`background:color-mix(in srgb,${n>cap?'#d8393b':'var(--accent)'} ${Math.min(78,16+n*14)}%,var(--card));${n>cap?'color:#fff;':''}`:'color:var(--muted)';
+      return `<td><div class="hc" style="${bg}" title="${esc(act.slice(0,8).map(t=>t.name).join('\n'))}">${n||'·'}</div></td>`}).join('');
+    return `<tr><td><span style="display:inline-flex;align-items:center;gap:8px"><span class="av sm" style="background:${p==='-'?'var(--muted)':avc(p)}">${esc(ini(p))}</span>${p==='-'?'ไม่ระบุ':esc(p)}</span></td>
+      <td style="text-align:center">${mine.length}</td><td style="text-align:center;${od?'color:var(--tr);font-weight:600':'color:var(--muted)'}">${od}</td>${cells}</tr>`}).join('');
+  $('wlBody').innerHTML=`<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>ผู้รับผิดชอบ</th><th style="text-align:center">กำลังถือ</th><th style="text-align:center">ล่าช้า</th>${weeks.map(w=>`<th style="text-align:center">${fmtS(w)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="text-xs muted mt-3">หัวคอลัมน์คือวันจันทร์ของแต่ละสัปดาห์ ช่องสีแดงคือสัปดาห์ที่มีงานซ้อนเกินเกณฑ์ที่ตั้งไว้ เอาเมาส์ชี้ที่ช่องเพื่อดูชื่องาน</p>`;
+}
+$('wlBtn').onclick=()=>{renderWL();$('wlDlg').showModal()};
+$('wlCap').onchange=()=>{const v=parseInt($('wlCap').value,10);if(v>=1&&v<=50){cfg.cap=v;save();renderWL()}};
+
+/* ---- 7) แดชบอร์ดสถิติ ---- */
+function renderStatDlg(){
+  const V=vis(),c=counts();
+  const dn=V.filter(t=>t.status==='completed'&&t.done),ot=dn.filter(t=>t.done<=t.end).length;
+  const late=V.filter(t=>calc(t).k==='overdue'),avgL=late.length?late.reduce((a,t)=>a+diff(ref,parse(t.end)),0)/late.length:0;
+  const kpi=(v,l,sub)=>`<div class="kpi"><div class="font-s text-[28px] font-semibold leading-none">${v}</div><div class="text-sm mt-1.5">${l}</div><div class="text-xs muted mt-0.5">${sub||'&nbsp;'}</div></div>`;
+  const months=[];for(let i=5;i>=0;i--){const d=new Date(today.getFullYear(),today.getMonth()-i,1);months.push({k:iso(d).slice(0,7),l:d.toLocaleDateString('th-TH',{month:'short'}),n:0})}
+  dn.forEach(t=>{const m=months.find(x=>x.k===t.done.slice(0,7));if(m)m.n++});
+  const mx=Math.max(1,...months.map(m=>m.n));
+  const people=[...new Set(V.map(t=>t.owner))].sort(byName);
+  const prow=people.map(p=>{const mine=V.filter(t=>t.owner===p),cd=mine.filter(t=>t.status==='completed'),od=mine.filter(t=>calc(t).k==='overdue').length,
+    d2=cd.filter(t=>t.done),o2=d2.filter(t=>t.done<=t.end).length;
+    return `<tr><td>${p==='-'?'ไม่ระบุ':esc(p)}</td><td>${mine.length}</td><td>${cd.length}</td><td>${mine.length-cd.length}</td><td style="${od?'color:var(--tr);font-weight:600':''}">${od}</td><td>${d2.length?Math.round(o2/d2.length*100)+'%':'-'}</td></tr>`}).join('');
+  $('stBody').innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+    ${kpi(c.all,'งานทั้งหมด',`เสร็จแล้ว ${c.all?Math.round(c.completed/c.all*100):0}%`)}
+    ${kpi(dn.length?Math.round(ot/dn.length*100)+'%':'-','ส่งตรงเวลา',dn.length?`${ot} จาก ${dn.length} งานที่เสร็จ`:'ยังไม่มีงานที่บันทึกวันเสร็จ')}
+    ${kpi(late.length,'ล่าช้าอยู่ตอนนี้',late.length?`เฉลี่ย ${avgL.toFixed(1)} วัน`:'ไม่มีงานล่าช้า')}
+    ${kpi(c.soon,'ใกล้กำหนด',`ภายใน ${cfg.soon} ${cfg.wd?'วันทำการ':'วัน'}`)}</div>
+    <div class="grid gap-6 mt-6" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div><div class="text-sm font-semibold mb-2">งานที่เสร็จต่อเดือน (6 เดือนล่าสุด)</div>
+        <div style="display:flex;align-items:flex-end;gap:12px;height:150px;border-bottom:1px solid var(--line);padding:0 6px">
+          ${months.map(m=>`<div style="flex:1;text-align:center"><div class="text-xs font-semibold">${m.n||''}</div><div style="height:${Math.round(m.n/mx*110)}px;min-height:${m.n?4:0}px;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#000));border-radius:6px 6px 0 0"></div></div>`).join('')}</div>
+        <div style="display:flex;gap:12px;padding:4px 6px">${months.map(m=>`<div class="text-xs muted" style="flex:1;text-align:center">${m.l}</div>`).join('')}</div>
+        <p class="text-xs muted mt-2">นับจากวันที่ทำเครื่องหมายเสร็จ งานที่เสร็จก่อนมีระบบนี้จะไม่ถูกนับ</p></div>
+      <div><div class="text-sm font-semibold mb-2">สัดส่วนสถานะ</div>
+        <div style="display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px">${['completed','ontrack','soon','overdue'].map(k=>c[k]?`<i title="${c[k]} งาน" style="flex:${c[k]};background:${COL[k]}"></i>`:'').join('')}</div>
+        <div class="text-xs muted mt-2">เสร็จ ${c.completed}, กำลังทำ ${c.ontrack}, ใกล้กำหนด ${c.soon}, ล่าช้า ${c.overdue}</div></div></div>
+    <div class="text-sm font-semibold mt-6 mb-1">แยกตามผู้รับผิดชอบ</div>
+    <table class="tbl"><thead><tr><th>ผู้รับผิดชอบ</th><th>ทั้งหมด</th><th>เสร็จแล้ว</th><th>ค้างอยู่</th><th>ล่าช้า</th><th>ส่งตรงเวลา</th></tr></thead><tbody>${prow||'<tr><td colspan="6" class="muted">ไม่มีข้อมูล</td></tr>'}</tbody></table>`;
+}
+$('stBtn').onclick=()=>{renderStatDlg();$('stDlg').showModal()};
+
+prevStr=JSON.stringify(tasks);render();
+
+/* ---- favicon ตามสีธีม ---- */
+(function(){
+  const shade=(hex,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('');
+  const svg=c=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,.55)}"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#g)"/><rect x="11" y="14" width="27" height="9" rx="4.5" fill="#fff"/><rect x="22" y="28" width="31" height="9" rx="4.5" fill="#fff"/><rect x="13" y="42" width="21" height="9" rx="4.5" fill="#fff" fill-opacity=".92"/><rect x="36" y="7" width="6" height="50" rx="3" fill="#ff4d4f" stroke="${shade(c,.8)}" stroke-width="2"/></svg>`;
+  function setFav(){
+    let c=(document.documentElement.style.getPropertyValue('--accent')||getComputedStyle(document.documentElement).getPropertyValue('--accent')).trim();
+    const m=c.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if(m)c='#'+[m[1],m[2],m[3]].map(n=>(+n).toString(16).padStart(2,'0')).join('');
+    if(!/^#[0-9a-f]{6}$/i.test(c))return;
+    let l=document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+    if(!l){l=document.createElement('link');l.rel='icon';l.type='image/svg+xml';document.head.appendChild(l)}
+    l.href='data:image/svg+xml,'+encodeURIComponent(svg(c));
+  }
+  const _apply=applyTheme;applyTheme=function(){_apply();setFav()};
+  setFav();
+})();
+</script>
+</body>
+</html>
