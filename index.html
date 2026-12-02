@@ -30,7 +30,9 @@
   @property --tx{syntax:'<color>';inherits:true;initial-value:#1d4ed8}
   :root{--ink:#0d2a28;--muted:#5d716f;--line:#dde6e5;--card:#fff;--bg:#f2f7f6;--hdr:#f7faf9;--hover:#f3f7f6;--on:#fff;
     --wk:rgba(100,116,139,.07);--today:rgba(216,57,59,.07);--accent:#0f766e;--tg:#15803d;--tb:#1d4ed8;--ta:#a85d00;--tr:#b91c1c}
-  :root.ready{transition:--ink .55s ease,--muted .55s ease,--line .55s ease,--card .55s ease,--bg .55s ease,--hdr .55s ease,--hover .55s ease,--on .55s ease,--wk .55s ease,--today .55s ease,--accent .55s ease,--tg .55s ease,--tb .55s ease,--ta .55s ease,--tr .55s ease}
+  /* สลับธีม/โหมดสว่าง-มืดแบบทันที ไม่มีอนิเมชั่น */
+  html.no-anim,html.no-anim *,html.no-anim *::before,html.no-anim *::after{transition:none!important;animation:none!important}
+  kbd{display:inline-block;min-width:26px;padding:2px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;background:var(--hdr);color:var(--ink);font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:center}
   *{box-sizing:border-box}
   body{margin:0;font-family:'Bai Jamjuree','Noto Sans Thai',system-ui,sans-serif;font-size:15px;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
   .font-s{font-family:'Kanit','Bai Jamjuree',sans-serif}
@@ -187,6 +189,7 @@
 
       <div class="flex flex-col gap-0.5 border-t pt-2.5" style="border-color:var(--line)">
         <button id="helpBtn" class="nav"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.3M12 17h.01"/></svg>คู่มือการใช้งาน</button>
+        <button id="kbdBtn" class="nav" title="ดูคีย์ลัดทั้งหมด"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>คีย์ลัด<span class="n"><kbd>?</kbd></span></button>
         <a id="reportBtn" class="nav" href="https://forms.gle/TcHNuqXN8kjgpEL18" target="_blank" rel="noopener noreferrer" title="แจ้งปัญหาการใช้งาน (เปิดแบบฟอร์มในแท็บใหม่)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></svg>แจ้งปัญหา</a>
         <label class="nav cursor-pointer"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>นำเข้า Excel / CSV<input id="file" type="file" accept=".xlsx,.xls,.csv" class="hidden"></label>
         <button id="tplBtn" class="nav"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>ดาวน์โหลดไฟล์ตัวอย่าง (.xlsx)</button>
@@ -226,6 +229,14 @@
         <option value="prio">เรียงตาม: ความสำคัญ</option>
         <option value="owner">เรียงตาม: ผู้รับผิดชอบ</option>
       </select>
+
+      <select id="stSel" class="field" style="width:auto" aria-label="กรองตามสถานะงาน">
+        <option value="all">สถานะ: ทั้งหมด</option>
+        <option value="notstarted">สถานะ: ยังไม่เริ่ม</option>
+        <option value="inprogress">สถานะ: กำลังดำเนินการ</option>
+        <option value="completed">สถานะ: เสร็จสิ้น</option>
+      </select>
+      <button id="clrFilter" type="button" class="btn btn-ghost" style="display:none" title="ล้างตัวกรองทั้งหมด"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>ล้างตัวกรอง<span id="clrN" class="muted" style="font-weight:500"></span></button>
 
       <div class="tt ml-auto" title="ย้อนดูสถานะของทามไลน์ ณ วันที่ผ่านมา">
         <button id="dPrev" class="ib" aria-label="วันก่อนหน้า"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -332,11 +343,28 @@
   <div class="flex justify-end gap-2 mt-5"><button id="rmCancel" type="button" class="btn btn-ghost">ยกเลิก</button><button id="rmOk" type="button" class="btn btn-primary">นำออก</button></div>
 </div></dialog>
 
+<dialog id="kbdDlg" style="width:min(560px,94vw)"><div class="p-6">
+  <h3 class="font-s text-lg font-semibold">คีย์ลัด</h3>
+  <p class="text-sm muted mt-1">ใช้ได้เมื่อไม่ได้พิมพ์อยู่ในช่องกรอกข้อมูล และใช้ได้กับคีย์บอร์ดภาษาไทยด้วย</p>
+  <div class="grid gap-x-8 gap-y-4 mt-4" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div><div class="text-xs font-semibold muted mb-1.5">งาน</div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>เพิ่มงานใหม่</span><kbd>N</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ค้นหางาน</span><kbd>/</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ล้างและออกจากช่องค้นหา</span><kbd>Esc</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>เลิกทำ (⌘ + Z บน Mac)</span><kbd>Ctrl + Z</kbd></div></div>
+    <div><div class="text-xs font-semibold muted mb-1.5">กรอง</div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ทั้งหมด</span><kbd>1</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>กำลังทำ</span><kbd>2</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ใกล้กำหนด</span><kbd>3</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ล่าช้า</span><kbd>4</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>เสร็จแล้ว</span><kbd>5</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ล้างตัวกรองทั้งหมด</span><kbd>X</kbd></div></div>
+    <div><div class="text-xs font-semibold muted mb-1.5">มุมมอง</div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ไปที่วันนี้</span><kbd>T</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ย้อนไป 1 วัน</span><kbd>[</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ถัดไป 1 วัน</span><kbd>]</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ย่อไทม์ไลน์</span><kbd>-</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ขยายไทม์ไลน์</span><kbd>+</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ซ่อน / แสดงรายการงาน</span><kbd>L</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>สลับธีมสว่าง / มืด</span><kbd>D</kbd></div></div>
+    <div><div class="text-xs font-semibold muted mb-1.5">หน้าต่าง</div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>คัดลอกสรุป</span><kbd>C</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ภาระงาน</span><kbd>W</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>สถิติ</span><kbd>S</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ประวัติ</span><kbd>H</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>เปิดหน้านี้</span><kbd>?</kbd></div></div>
+  </div>
+  <div class="flex justify-end mt-5"><button id="kbdClose" type="button" class="btn btn-ghost">ปิด</button></div>
+</div></dialog>
 <dialog id="holDlg" style="width:min(460px,94vw)"><div class="p-6">
   <h3 class="font-s text-lg font-semibold">ตั้งวันหยุด</h3>
   <p class="text-sm muted mt-1">เพิ่มวันหยุดนักขัตฤกษ์หรือวันหยุดบริษัท (เสาร์-อาทิตย์ถือเป็นวันหยุดอยู่แล้ว) ใช้เมื่อเปิด “นับเฉพาะวันทำการ”</p>
   <div class="flex gap-2 mt-4"><input id="holDate" type="date" class="field"><button id="holAdd" type="button" class="btn btn-primary">เพิ่ม</button></div>
   <div id="holList" class="flex flex-wrap gap-2 mt-4"></div>
+  <details id="calDet" class="mt-4" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px">
+    <summary class="text-sm font-semibold cursor-pointer">นำเข้าจากปฏิทิน BPK ปี 2570 / 2027</summary>
+    <p class="text-xs muted mt-2 leading-snug">อ่านจากไฟล์ calendar-2027.pdf (ไฟล์เป็นภาพสแกน) ติ๊กไว้ให้เฉพาะวันหยุดราชการที่ตรงกับวันจันทร์-ศุกร์ ส่วนวันสำคัญอื่นเลือกเพิ่มเองได้ ปฏิทินนี้ไม่ได้ระบุวันหยุดชดเชยและบางวัน (เช่น วันจักรี) จึงควรเทียบกับประกาศทางการอีกครั้ง</p>
+    <div id="calList" class="mt-2 flex flex-col gap-0.5" style="max-height:300px;overflow-y:auto"></div>
+    <div class="flex justify-end mt-2"><button id="calAdd" type="button" class="btn btn-primary" style="height:36px">เพิ่มวันที่เลือก</button></div>
+  </details>
   <div class="flex justify-end mt-5"><button id="holClose" type="button" class="btn btn-ghost">ปิด</button></div>
 </div></dialog>
 
@@ -402,7 +430,7 @@ const IC_DEL='<svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 
 const AV=['#2f6fdb','#0d9488','#9333ea','#db2777','#ea580c','#0891b2','#65a30d','#4f46e5'];
 const avc=x=>{let h=0;for(const c of x)h=(h*31+c.charCodeAt(0))>>>0;return AV[h%AV.length]};
 const ini=x=>Array.from(String(x).trim().replace(/^[เแโใไ]+/,''))[0]||'?';
-let tasks=[], cfg={soon:3}, fStatus='all', fOwner='', fPrio='all', sortBy='start', px=26, editId=null, formStatus='notstarted', formPrio='medium', firstScroll=true, todayXs=0, ref=today;
+let tasks=[], cfg={soon:3}, fStatus='all', fStage='all', fOwner='', fPrio='all', sortBy='start', px=26, editId=null, formStatus='notstarted', formPrio='medium', firstScroll=true, todayXs=0, ref=today;
 
 let toastT;
 function toast(msg,undoable){const el=$('toast');el.textContent=msg;if(undoable){const b=document.createElement('button');b.textContent='เลิกทำ';b.style.cssText='margin-left:14px;font-weight:700;text-decoration:underline';b.onclick=()=>{undo();el.classList.remove('show')};el.appendChild(b)}el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),undoable?6000:2600)}
@@ -448,7 +476,7 @@ function renderSide(){
     ['soon','ใกล้กำหนด',COL.soon,'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>'],
     ['overdue','ล่าช้า',COL.overdue,'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/>'],
     ['completed','เสร็จแล้ว',COL.completed,'<path d="M5 12.5l4.5 4.5L19 7.5"/>']];
-  $('tiles').innerHTML=tl.map(([k,l,col,p])=>`<button class="tile ${fStatus===k?'on':''}" data-f="${k}" style="--c:${col}${k==='overdue'&&c.overdue?';background:color-mix(in srgb,'+col+' 8%,var(--card))':''}">
+  $('tiles').innerHTML=tl.map(([k,l,col,p])=>`<button class="tile ${fStatus===k?'on':''}" data-f="${k}" title="คลิกเพื่อกรองเฉพาะ “${l}”" aria-pressed="${fStatus===k}" style="--c:${col}${k==='overdue'&&c.overdue?';background:color-mix(in srgb,'+col+' 8%,var(--card))':''}">
     <span class="ti"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px">${p}</svg></span>
     <span><span class="block font-s text-[24px] leading-none font-semibold">${c[k]}</span><span class="block text-[13px] muted mt-1">${l}</span></span></button>`).join('');
   $('tiles').querySelectorAll('button').forEach(b=>b.onclick=()=>{fStatus=b.dataset.f;render()});
@@ -499,10 +527,19 @@ const lastState={};
 let collapsed=false;try{collapsed=localStorage.getItem('timeline-checker-panel')==='1'}catch(e){}
 const IC_COLL='<svg class="ic" viewBox="0 0 24 24"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg>';
 const IC_EXP='<svg class="ic" viewBox="0 0 24 24"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg>';
+function syncFilterUI(){
+  const q=$('q').value.trim();
+  const n=(fStatus!=='all')+(fStage!=='all')+(!!fOwner)+(fPrio!=='all')+(!!q);
+  $('clrFilter').style.display=n?'':'none';$('clrN').textContent=n?' ('+n+')':'';
+  $('stSel').value=fStage;
+  const V=vis(),c={notstarted:0,inprogress:0,completed:0};V.forEach(t=>{const k=eff(t);if(k in c)c[k]++});
+  [...$('stSel').options].forEach(o=>{const base=o.dataset.l||(o.dataset.l=o.textContent);o.textContent=o.value==='all'?base:base+' ('+c[o.value]+')'});
+}
 function renderBoard(){
+  syncFilterUI();
   const q=$('q').value.trim().toLowerCase();
   const V=vis();
-  const list=V.filter(t=>(fStatus==='all'||calc(t).k===fStatus)&&(!fOwner||t.owner===fOwner)&&(fPrio==='all'||(t.prio||'medium')===fPrio)&&(!q||t.name.toLowerCase().includes(q)||t.owner.toLowerCase().includes(q)||(t.note||'').toLowerCase().includes(q)))
+  const list=V.filter(t=>(fStatus==='all'||calc(t).k===fStatus)&&(fStage==='all'||eff(t)===fStage)&&(!fOwner||t.owner===fOwner)&&(fPrio==='all'||(t.prio||'medium')===fPrio)&&(!q||t.name.toLowerCase().includes(q)||t.owner.toLowerCase().includes(q)||(t.note||'').toLowerCase().includes(q)))
     .sort((a,b)=>{
       if(sortBy==='end')return a.end.localeCompare(b.end)||a.start.localeCompare(b.start);
       if(sortBy==='prio')return (PRIO_RANK[a.prio||'medium']-PRIO_RANK[b.prio||'medium'])||a.end.localeCompare(b.end);
@@ -511,7 +548,7 @@ function renderBoard(){
     });
   const empty=(a,b)=>`<div class="p-16 text-center"><div class="font-s text-lg font-semibold">${a}</div><p class="muted text-sm mt-1.5">${b}</p></div>`;
   if(!V.length){$('board').innerHTML=empty(tasks.length?'ยังไม่มีงานในวันที่เลือก':'ยังไม่มีงานในทามไลน์','กด “เพิ่มงานใหม่” หรือนำเข้าไฟล์ Excel / CSV เพื่อเริ่มติดตาม');return}
-  if(!list.length){$('board').innerHTML=empty('ไม่พบงานที่ตรงกับตัวกรอง','ลองเปลี่ยนคำค้นหา หรือเลือก “ทั้งหมด” / “ทุกคน”');return}
+  if(!list.length){$('board').innerHTML=empty('ไม่พบงานที่ตรงกับตัวกรอง','ลองเปลี่ยนคำค้นหา หรือกด “ล้างตัวกรอง” เพื่อดูงานทั้งหมด');return}
 
   LW=collapsed?68:Math.max(480,Math.min(560,Math.round($('board').clientWidth*0.38)));
   let min=ref,max=today;
@@ -883,6 +920,9 @@ $('clearBtn').onclick=()=>{if(confirm('ล้างข้อมูลงาน�
 /* ---------- Controls ---------- */
 $('q').oninput=renderBoard;
 $('sortSel').onchange=e=>{sortBy=e.target.value;renderBoard()};
+$('stSel').onchange=e=>{fStage=e.target.value;renderBoard()};
+$('clrFilter').onclick=()=>{fStatus='all';fStage='all';fOwner='';fPrio='all';$('q').value='';
+  $('prioSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.p==='all'));render()};
 $('prioSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   fPrio=b.dataset.p;$('prioSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderBoard()});
 $('zoomSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -922,11 +962,13 @@ function applyTheme(){
     '--bg':`hsl(${h},${s}%,96%)`,'--hdr':`hsl(${h},${s}%,97%)`,'--hover':`hsl(${h},${s}%,96.5%)`,'--on':'#fff',
     '--wk':'rgba(100,116,139,.07)','--today':'rgba(216,57,59,.07)','--accent':T.a[0],'--tg':'#15803d','--tb':'#1d4ed8','--ta':'#a85d00','--tr':'#b91c1c'};
   const r=document.documentElement;
+  r.classList.add('no-anim');
   for(const k in v)r.style.setProperty(k,v[k]);
   r.style.colorScheme=dark?'dark':'light';
   $('swatches').innerHTML=THEMES.map(x=>`<button class="sw ${x.id===T.id?'on':''}" data-t="${x.id}" title="${x.name}" aria-label="${x.name}"><i style="background:${x.a[dark?1:0]}"></i></button>`).join('');
   $('swatches').querySelectorAll('button').forEach(b=>b.onclick=()=>{pref.theme=b.dataset.t;saveTheme();applyTheme()});
   $('modeSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===pref.mode));
+  void r.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.remove('no-anim')));
 }
 function saveTheme(){try{localStorage.setItem(TKEY,JSON.stringify(pref))}catch(e){}}
 $('modeSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{pref.mode=b.dataset.m;saveTheme();applyTheme()});
@@ -935,8 +977,6 @@ mq.addEventListener('change',()=>{if(pref.mode==='auto')applyTheme()});
 applyTheme();
 load();
 render();
-/* เปิดอนิเมชั่นเปลี่ยนสีธีมหลังโหลดครั้งแรกเสร็จ เพื่อไม่ให้เฟดตอนเปิดหน้า */
-requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
 
 /* ================= ฟีเจอร์เพิ่มเติม ================= */
 var pctTouched=false, undoStack=[];
@@ -948,15 +988,58 @@ function undo(){if(!undoStack.length){toast('ไม่มีรายการ�
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();undo()}});
 
+/* ---------- คีย์ลัด (ใช้ e.code เพื่อให้ทำงานกับคีย์บอร์ดภาษาไทย) ---------- */
+$('kbdBtn').onclick=()=>$('kbdDlg').showModal();
+$('kbdClose').onclick=()=>$('kbdDlg').close();
+$('kbdDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();$('q').value='';$('q').blur();renderBoard()}});
+const clickIf=id=>{const b=$(id);if(b&&!b.disabled)b.click()};
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.repeat)return;
+  const a=document.activeElement,tg=a&&a.tagName;
+  if(/INPUT|TEXTAREA|SELECT/.test(tg)||(a&&a.isContentEditable)||document.querySelector('dialog[open]'))return;
+  const c=e.code;
+  if(c==='Slash'&&e.shiftKey){e.preventDefault();$('kbdDlg').showModal();return}
+  if(e.shiftKey)return;
+  const go=fn=>{e.preventDefault();fn()};
+  if(c==='Slash')return go(()=>{$('q').focus();$('q').select()});
+  if(c==='KeyN')return go(()=>clickIf('addBtn'));
+  if(c==='KeyT')return go(()=>clickIf('todayBtn'));
+  if(c==='BracketLeft')return go(()=>clickIf('dPrev'));
+  if(c==='BracketRight')return go(()=>clickIf('dNext'));
+  if(c==='KeyC')return go(()=>clickIf('sumBtn'));
+  if(c==='KeyW')return go(()=>clickIf('wlBtn'));
+  if(c==='KeyS')return go(()=>clickIf('stBtn'));
+  if(c==='KeyH')return go(()=>clickIf('hsBtn'));
+  if(c==='KeyL')return go(()=>clickIf('panelToggle'));
+  if(c==='KeyX')return go(()=>clickIf('clrFilter'));
+  if(c==='KeyD')return go(()=>{const dark=pref.mode==='dark'||(pref.mode==='auto'&&mq.matches);pref.mode=dark?'light':'dark';saveTheme();applyTheme()});
+  if(/^(Digit|Numpad)[1-5]$/.test(c))return go(()=>{const b=$('tiles').querySelectorAll('button')[+c.slice(-1)-1];if(b)b.click()});
+  if(c==='Equal'||c==='NumpadAdd'||c==='Minus'||c==='NumpadSubtract')return go(()=>{
+    const bs=[...$('zoomSeg').querySelectorAll('button')],i=bs.findIndex(x=>x.classList.contains('on')),d=(c==='Equal'||c==='NumpadAdd')?1:-1,n=bs[i+d];if(n)n.click()});
+});
+
 /* วันทำการและวันหยุด */
 const isWork=d=>d.getDay()!==0&&d.getDay()!==6&&!(cfg.hol||[]).includes(iso(d));
 function wdiff(a,b){let n=0;
   if(b>=a){for(let d=addD(a,1);d<=b;d=addD(d,1))if(isWork(d))n++;return n}
   for(let d=addD(b,1);d<=a;d=addD(d,1))if(isWork(d))n++;return -n}
 function renderHol(){
-  const h=(cfg.hol||[]).slice().sort();$('holN').textContent=h.length;
+  const h=(cfg.hol||[]).slice().sort();$('holN').textContent=h.length;if(typeof renderCal==='function'&&$('calList'))renderCal();
   $('holList').innerHTML=h.length?h.map(x=>`<span style="display:inline-flex;gap:8px;align-items:center;padding:3px 6px 3px 12px;border-radius:999px;background:var(--hdr);border:1px solid var(--line);font-size:13px">${fmtF(parse(x))}<button type="button" data-h="${x}" aria-label="ลบวันหยุด" style="width:20px;height:20px;border-radius:50%;color:var(--muted)">×</button></span>`).join(''):'<span class="text-sm muted">ยังไม่มีวันหยุดที่เพิ่ม</span>';
   $('holList').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{cfg.hol=cfg.hol.filter(x=>x!==b.dataset.h);save();renderHol();render()})}
+/* วันหยุด/วันสำคัญจากปฏิทิน BPK 2570 (2027): [วันที่, ชื่อ, เป็นวันหยุดราชการ] */
+const CAL27=[['2027-01-01','วันขึ้นปีใหม่',1],['2027-01-09','วันเด็ก',0],['2027-01-16','วันครู',0],['2027-02-06','วันตรุษจีน',0],['2027-02-14','วันวาเลนไทน์',0],['2027-04-05','วันเช็งเม้ง',0],['2027-04-13','วันสงกรานต์',1],['2027-04-14','วันสงกรานต์',1],['2027-04-15','วันสงกรานต์',1],['2027-05-01','วันแรงงาน',1],['2027-05-04','วันฉัตรมงคล',1],['2027-05-20','วันวิสาขบูชา',1],['2027-06-03','วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าฯ พระบรมราชินี',1],['2027-07-18','วันอาสาฬหบูชา',1],['2027-07-19','วันเข้าพรรษา',1],['2027-07-28','วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว',1],['2027-08-12','วันแม่',1],['2027-08-16','วันสารทจีน',0],['2027-10-13','วันนวมินทรมหาราช',1],['2027-10-15','วันออกพรรษา',0],['2027-10-23','วันปิยมหาราช',1],['2027-11-13','วันลอยกระทง',0],['2027-12-05','วันพ่อ',1],['2027-12-10','วันรัฐธรรมนูญ',1],['2027-12-31','วันสิ้นปี',1]];
+function renderCal(){
+  const have=new Set(cfg.hol||[]);
+  $('calList').innerHTML=CAL27.map(([d,n,off])=>{
+    const dt=parse(d),wk=dt.getDay()===0||dt.getDay()===6,has=have.has(d);
+    const chk=has||(off&&!wk);
+    const note=has?'เพิ่มแล้ว':wk?'ตรงกับเสาร์-อาทิตย์อยู่แล้ว':'';
+    return `<label class="flex items-start gap-2 text-sm py-1 ${has?'muted':''}" style="cursor:${has?'default':'pointer'}"><input type="checkbox" data-cal="${d}" ${chk?'checked':''} ${has?'disabled':''} style="accent-color:var(--accent);margin-top:3px"><span><b>${dt.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})}</b> ${esc(n)}${note?` <span class="text-xs muted">(${note})</span>`:''}</span></label>`}).join('')}
+$('calAdd').onclick=()=>{const v=[...$('calList').querySelectorAll('[data-cal]:checked:not(:disabled)')].map(x=>x.dataset.cal);
+  if(!v.length){toast('ยังไม่ได้เลือกวันที่จะเพิ่ม');return}
+  cfg.hol=[...new Set([...(cfg.hol||[]),...v])].sort();save();renderHol();render();toast('เพิ่มวันหยุด '+v.length+' วันแล้ว')};
 $('wdChk').onchange=()=>{cfg.wd=$('wdChk').checked;save();render();toast(cfg.wd?'นับเฉพาะวันทำการแล้ว':'นับตามวันปฏิทินแล้ว')};
 $('holBtn').onclick=()=>$('holDlg').showModal();
 $('holClose').onclick=()=>$('holDlg').close();
