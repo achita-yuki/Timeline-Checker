@@ -34,92 +34,93 @@
   html.no-anim,html.no-anim *,html.no-anim *::before,html.no-anim *::after{transition:none!important;animation:none!important}
   #printHead{display:none}
   @media print{
-    #printHead{display:block!important;margin:0 0 5mm;font-size:13px;line-height:1.55;color:#111}
-    #printHead b{font-size:19px}
+    #printHead{display:block!important;margin:0 0 5mm;font-size:12.2px;line-height:1.55;color:#111}
+    #printHead b{font-size:17.8px}
     .hero,#toolbar,#bkBar,#bulkBar,.rowchk,#selAll{display:none!important}
     .row{break-inside:avoid}
   }
-  kbd{display:inline-block;min-width:26px;padding:2px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;background:var(--hdr);color:var(--ink);font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:center}
+  kbd{display:inline-block;min-width:24.4px;padding:2px 6.6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6.6px;background:var(--hdr);color:var(--ink);font:600 11.2px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:center}
   *{box-sizing:border-box}
-  body{margin:0;font-family:'Bai Jamjuree','Noto Sans Thai',system-ui,sans-serif;font-size:15px;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  html{font-size:15px}
+  body{margin:0;font-family:'Bai Jamjuree','Noto Sans Thai',system-ui,sans-serif;font-size:14.1px;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
   .font-s{font-family:'Kanit','Bai Jamjuree',sans-serif}
   .muted{color:var(--muted)}
-  .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  .ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
   button,input,select,textarea{font-family:inherit}
   button{cursor:pointer}
-  .tt{display:inline-flex;align-items:center;gap:6px}
-  .tt .field{width:auto;padding:0 10px}
-  .tt .ib{width:40px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:12px}
+  .tt{display:inline-flex;align-items:center;gap:5.6px}
+  .tt .field{width:auto;padding:0 9.4px}
+  .tt .ib{width:37.5px;height:37.5px;border:1px solid var(--line);background:var(--card);border-radius:11.2px}
   .tt .ib:disabled{opacity:.35;cursor:not-allowed}
-  .real-n{outline:2px solid #d8393b;outline-offset:-1px;border-radius:7px;padding:2px 6px}
+  .real-n{outline:2px solid #d8393b;outline-offset:-1px;border-radius:6.6px;padding:2px 5.6px}
   button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   .app{display:flex;height:100vh}
-  .side{width:268px;flex-shrink:0;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:16px}
-  .main{flex:1;min-width:0;display:flex;flex-direction:column;padding:22px 28px;background:var(--bg);overflow-y:auto}
-  .grp{font-size:13px;font-weight:600;color:var(--muted);padding:0 10px 6px}
-  .nav{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:10px;font-size:14px;text-align:left;color:var(--ink)}
+  .side{width:251.2px;flex-shrink:0;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:18.8px 13.1px;display:flex;flex-direction:column;gap:15px}
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;padding:20.6px 26.2px;background:var(--bg);overflow-y:auto}
+  .grp{font-size:12.2px;font-weight:600;color:var(--muted);padding:0 9.4px 5.6px}
+  .nav{position:relative;display:flex;align-items:center;gap:9.4px;width:100%;padding:6.6px 9.4px;border-radius:9.4px;font-size:13.1px;text-align:left;color:var(--ink)}
   .nav:hover{background:var(--hover)}
   .nav.on{background:color-mix(in srgb,var(--accent) 12%,var(--card));font-weight:600}
-  .nav .n{margin-left:auto;color:var(--muted);font-weight:500;font-size:13px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap}
-  .btn-primary{color:var(--on);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,#000));box-shadow:0 6px 14px -6px var(--accent)}
+  .nav .n{margin-left:auto;color:var(--muted);font-weight:500;font-size:12.2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7.5px;height:37.5px;padding:0 13.1px;border-radius:11.2px;font-size:13.1px;font-weight:600;white-space:nowrap}
+  .btn-primary{color:var(--on);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,#000));box-shadow:0 5.6px 13.1px -5.6px var(--accent)}
   .btn-primary:hover{filter:brightness(1.1)}
   .btn-ghost{border:1px solid var(--line);background:var(--card)}.btn-ghost:hover{background:var(--hover)}
-  .field{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;height:40px;padding:0 12px;font-size:14px;width:100%}
-  textarea.field{height:auto;padding:10px 12px;resize:vertical}
-  .seg{display:flex;background:var(--hdr);border:1px solid var(--line);border-radius:12px;padding:3px}
-  .seg button{flex:1;height:30px;font-size:13px;font-weight:500;border-radius:9px;color:var(--muted);padding:0 8px;white-space:nowrap}
-  .seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.16)}
-  .setcard{border:1px solid color-mix(in srgb,#f5a524 40%,var(--line));border-radius:14px;padding:12px 14px;background:color-mix(in srgb,#f5a524 9%,var(--card))}
-  .stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
-  .stepper button{width:30px;height:34px;font-size:17px;color:var(--muted)}.stepper button:hover{background:var(--hover);color:var(--ink)}
-  .stepper input{width:52px;height:34px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);background:transparent;color:var(--ink);text-align:center;font-size:16px;font-weight:600;font-family:inherit;-moz-appearance:textfield}
+  .field{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:11.2px;height:37.5px;padding:0 11.2px;font-size:13.1px;width:100%}
+  textarea.field{height:auto;padding:9.4px 11.2px;resize:vertical}
+  .seg{display:flex;background:var(--hdr);border:1px solid var(--line);border-radius:11.2px;padding:2.8px}
+  .seg button{flex:1;height:28.1px;font-size:12.2px;font-weight:500;border-radius:8.4px;color:var(--muted);padding:0 7.5px;white-space:nowrap}
+  .seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2.8px rgba(0,0,0,.16)}
+  .setcard{border:1px solid color-mix(in srgb,#f5a524 40%,var(--line));border-radius:13.1px;padding:11.2px 13.1px;background:color-mix(in srgb,#f5a524 9%,var(--card))}
+  .stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9.4px;background:var(--card);overflow:hidden}
+  .stepper button{width:28.1px;height:31.9px;font-size:15.9px;color:var(--muted)}.stepper button:hover{background:var(--hover);color:var(--ink)}
+  .stepper input{width:48.8px;height:31.9px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);background:transparent;color:var(--ink);text-align:center;font-size:15px;font-weight:600;font-family:inherit;-moz-appearance:textfield}
   .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-  .sw{width:30px;height:30px;border-radius:50%;border:2px solid transparent;display:grid;place-items:center;transition:transform .2s,border-color .3s}
+  .sw{width:28.1px;height:28.1px;border-radius:50%;border:2px solid transparent;display:grid;place-items:center;transition:transform .2s,border-color .3s}
   .sw:hover{transform:scale(1.12)}
-  .sw i{width:20px;height:20px;border-radius:50%;display:block}.sw.on{border-color:var(--ink)}
+  .sw i{width:18.8px;height:18.8px;border-radius:50%;display:block}.sw.on{border-color:var(--ink)}
   .sw.on i{animation:swpop .5s ease}
   @keyframes swpop{0%{transform:scale(.55)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
   .seg button{transition:background-color .3s,color .3s,box-shadow .3s}
   .nav,.tile,.btn{transition:background-color .25s,color .25s,border-color .25s,box-shadow .25s,transform .15s}
-  .av{width:30px;height:30px;border-radius:50%;color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;flex-shrink:0}
-  .av.sm{width:22px;height:22px;font-size:11px}
-  .hero{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:center;padding:20px 24px;border-radius:22px;border:1px solid var(--line);margin-bottom:14px;
-    background:radial-gradient(720px 260px at 0% 0%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 70%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 6%,var(--card)),var(--card))}
-  .ringwrap{position:relative;width:108px;height:108px}
+  .av{width:28.1px;height:28.1px;border-radius:50%;color:#fff;font-size:12.2px;font-weight:600;display:grid;place-items:center;flex-shrink:0}
+  .av.sm{width:20.6px;height:20.6px;font-size:10.3px}
+  .hero{display:grid;grid-template-columns:1fr auto;gap:5.6px 22.5px;align-items:center;padding:18.8px 22.5px;border-radius:20.6px;border:1px solid var(--line);margin-bottom:13.1px;
+    background:radial-gradient(675px 243.8px at 0% 0%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 70%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 6%,var(--card)),var(--card))}
+  .ringwrap{position:relative;width:101.2px;height:101.2px}
   .ringtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
-  .tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:10px}
-  .tile{display:flex;align-items:center;gap:12px;padding:11px 14px 11px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;transition:transform .15s,box-shadow .15s}
-  .tile:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(0,0,0,.3)}
-  .tile.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
-  .tile .ti{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 17%,transparent);color:var(--c)}
-  .board{flex:1 1 0;min-height:520px;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 30px -18px rgba(0,0,0,.25)}
-  .sticky-l{position:sticky;left:0;z-index:10;background:var(--rb,var(--card));border-right:1px solid var(--line);box-shadow:8px 0 12px -10px rgba(0,0,0,.22)}
+  .tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(126.6px,1fr));gap:9.4px;margin-top:9.4px}
+  .tile{display:flex;align-items:center;gap:11.2px;padding:10.3px 13.1px 10.3px 11.2px;border-radius:15px;background:var(--card);border:1px solid var(--line);text-align:left;transition:transform .15s,box-shadow .15s}
+  .tile:hover{transform:translateY(-2px);box-shadow:0 9.4px 18.8px -11.2px rgba(0,0,0,.3)}
+  .tile.on{border-color:var(--c);box-shadow:0 0 0 2.8px color-mix(in srgb,var(--c) 25%,transparent)}
+  .tile .ti{width:35.6px;height:35.6px;border-radius:11.2px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 17%,transparent);color:var(--c)}
+  .board{flex:1 1 0;min-height:487.5px;overflow:auto;border:1px solid var(--line);border-radius:16.9px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 13.1px 28.1px -16.9px rgba(0,0,0,.25)}
+  .sticky-l{position:sticky;left:0;z-index:10;background:var(--rb,var(--card));border-right:1px solid var(--line);box-shadow:7.5px 0 11.2px -9.4px rgba(0,0,0,.22)}
   .row{--rb:var(--card);background:var(--rb);border-bottom:1px solid var(--line);transition:--c .65s ease,--tx .65s ease,background-color .15s}.row:last-child{border-bottom:0}
   .row.alt{--rb:color-mix(in srgb,var(--ink) 3.2%,var(--card))}
   .row:hover{--rb:color-mix(in srgb,var(--accent) 8%,var(--card))}
-  .chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px;white-space:nowrap}
-  .prio-badge{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;padding:1px 8px;border-radius:7px;line-height:1.4}
-  .ib{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--muted)}
+  .chip{display:inline-block;font-size:12.2px;font-weight:600;padding:2.8px 11.2px;border-radius:936.6px;white-space:nowrap}
+  .prio-badge{display:inline-flex;align-items:center;gap:2.8px;font-size:11.2px;font-weight:600;padding:1px 7.5px;border-radius:6.6px;line-height:1.4}
+  .ib{width:28.1px;height:28.1px;display:grid;place-items:center;border-radius:7.5px;color:var(--muted)}
   .ib:hover{background:var(--line);color:var(--ink)}.ib-del:hover{color:#d8393b}
   .bw{position:absolute;top:0;bottom:0;cursor:grab;user-select:none}
   .bw:active{cursor:grabbing}
-  .trk,.fl{position:absolute;left:0;top:24px;height:18px;border-radius:9px}
+  .trk,.fl{position:absolute;left:0;top:22.5px;height:16.9px;border-radius:8.4px}
   .trk{right:0;background:color-mix(in srgb,var(--c) 24%,transparent)}
-  .fl{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c));box-shadow:0 4px 9px -4px var(--c);transition:width .75s cubic-bezier(.2,.8,.2,1)}
-  .dm{position:absolute;right:-10px;top:23px;width:20px;height:20px;transform:rotate(45deg);border-radius:5px;background:var(--c);box-shadow:0 0 0 3px var(--rb,var(--card))}
+  .fl{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c));box-shadow:0 3.8px 8.4px -3.8px var(--c);transition:width .75s cubic-bezier(.2,.8,.2,1)}
+  .dm{position:absolute;right:-9.4px;top:21.6px;width:18.8px;height:18.8px;transform:rotate(45deg);border-radius:4.7px;background:var(--c);box-shadow:0 0 0 2.8px var(--rb,var(--card))}
   .bw:hover .trk{background:color-mix(in srgb,var(--c) 38%,transparent)}
-  .ext{position:absolute;top:32px;height:0;border-top:2.5px dashed var(--c);opacity:.85}
-  .lt{position:absolute;top:10px;font-size:12.5px;font-weight:600;color:var(--tr);white-space:nowrap}
-  .tip{position:fixed;z-index:60;max-width:380px;background:var(--ink);color:var(--card);padding:8px 13px;border-radius:10px;font-size:14px;line-height:1.5;box-shadow:0 10px 28px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .12s;white-space:pre-line;word-break:break-word}
+  .ext{position:absolute;top:30px;height:0;border-top:2.3px dashed var(--c);opacity:.85}
+  .lt{position:absolute;top:9.4px;font-size:11.7px;font-weight:600;color:var(--tr);white-space:nowrap}
+  .tip{position:fixed;z-index:60;max-width:356.2px;background:var(--ink);color:var(--card);padding:7.5px 12.2px;border-radius:9.4px;font-size:13.1px;line-height:1.5;box-shadow:0 9.4px 26.2px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .12s;white-space:pre-line;word-break:break-word}
   .tip.show{opacity:1}
   .rseg{transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1),stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),opacity .4s}
-  .today-n{position:relative;z-index:1;background:#d8393b;color:#fff;font-weight:600;border-radius:7px;padding:2px 6px}
-  .toast{position:fixed;bottom:22px;right:24px;z-index:50;background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:500;box-shadow:0 10px 25px rgba(0,0,0,.25);opacity:0;transform:translateY(12px);pointer-events:none;transition:all .2s}
+  .today-n{position:relative;z-index:1;background:#d8393b;color:#fff;font-weight:600;border-radius:6.6px;padding:2px 5.6px}
+  .toast{position:fixed;bottom:20.6px;right:22.5px;z-index:50;background:var(--ink);color:var(--card);padding:9.4px 15px;border-radius:11.2px;font-size:12.7px;font-weight:500;box-shadow:0 9.4px 23.4px rgba(0,0,0,.25);opacity:0;transform:translateY(11.2px);pointer-events:none;transition:all .2s}
   .toast.show{opacity:1;transform:translateY(0)}
-  dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:0;width:min(520px,92vw);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+  dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18.8px;padding:0;width:min(487.5px,92vw);box-shadow:0 22.5px 56.2px rgba(0,0,0,.28)}
   dialog::backdrop{background:rgba(10,15,25,.55)}
-  .lbl{display:block;font-size:13.5px;font-weight:500;color:var(--muted)}.lbl .field{margin-top:6px;color:var(--ink);font-weight:400}
+  .lbl{display:block;font-size:12.7px;font-weight:500;color:var(--muted)}.lbl .field{margin-top:5.6px;color:var(--ink);font-weight:400}
   @media (max-width:960px){.app{flex-direction:column;height:auto}.side{width:auto;border-right:0;border-bottom:1px solid var(--line)}.board{max-height:70vh}.hero{grid-template-columns:1fr}}
   #toast.show{pointer-events:auto}
   @media print{
@@ -130,26 +131,26 @@
     .board{max-height:none!important;overflow:visible!important;box-shadow:none!important}
   }
   .row.sel{--rb:color-mix(in srgb,var(--accent) 14%,var(--card))}
-  #bulkBar{display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
-    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);max-width:96vw}
-  #bulkBar.on{display:flex}#bulkBar .field{height:36px;font-size:14px;width:auto}
-  .tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font-weight:600;color:var(--muted);padding:6px 8px;font-size:13px;white-space:nowrap}
-  .tbl td{padding:7px 8px;border-top:1px solid var(--line)}
-  .hc{min-width:46px;text-align:center;border-radius:8px;font-weight:600;padding:6px 0}
-  .wide{width:min(1000px,96vw)!important}.wide .body{max-height:76vh;overflow:auto}
-  .kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+  #bulkBar{display:none;position:fixed;left:50%;bottom:20.6px;transform:translateX(-50%);z-index:60;align-items:center;gap:9.4px;flex-wrap:wrap;justify-content:center;
+    background:var(--card);border:1px solid var(--line);border-radius:15px;padding:9.4px 13.1px;box-shadow:0 16.9px 37.5px -11.2px rgba(0,0,0,.45);max-width:96vw}
+  #bulkBar.on{display:flex}#bulkBar .field{height:33.8px;font-size:13.1px;width:auto}
+  .tbl{width:100%;border-collapse:collapse;font-size:13.1px}.tbl th{text-align:left;font-weight:600;color:var(--muted);padding:5.6px 7.5px;font-size:12.2px;white-space:nowrap}
+  .tbl td{padding:6.6px 7.5px;border-top:1px solid var(--line)}
+  .hc{min-width:43.1px;text-align:center;border-radius:7.5px;font-weight:600;padding:5.6px 0}
+  .wide{width:min(937.5px,96vw)!important}.wide .body{max-height:76vh;overflow:auto}
+  .kpi{border:1px solid var(--line);border-radius:13.1px;padding:11.2px 13.1px;background:var(--card)}
 
-.bw.dragging{cursor:grabbing;z-index:8;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
-#dragTip{display:none;position:fixed;z-index:200;pointer-events:none;background:var(--ink);color:var(--card);padding:6px 11px;border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.bw.dragging{cursor:grabbing;z-index:8;filter:drop-shadow(0 7.5px 11.2px rgba(0,0,0,.35))}
+#dragTip{display:none;position:fixed;z-index:200;pointer-events:none;background:var(--ink);color:var(--card);padding:5.6px 10.3px;border-radius:8.4px;font-size:12.2px;font-weight:600;white-space:nowrap;box-shadow:0 7.5px 18.8px rgba(0,0,0,.3)}
 .row.flash{animation:flashrow 1.9s ease-out}
-@keyframes flashrow{0%,55%{box-shadow:inset 0 0 0 3px var(--accent)}100%{box-shadow:inset 0 0 0 3px transparent}}
+@keyframes flashrow{0%,55%{box-shadow:inset 0 0 0 2.8px var(--accent)}100%{box-shadow:inset 0 0 0 2.8px transparent}}
 @media (prefers-reduced-motion:reduce){.row.flash{animation:none;box-shadow:inset 0 0 0 3px var(--accent)}}
 
-#dropOverlay{display:none;position:fixed;inset:0;z-index:300;pointer-events:none;place-items:center;background:color-mix(in srgb,var(--accent) 24%,rgba(8,12,20,.6));backdrop-filter:blur(3px)}
+#dropOverlay{display:none;position:fixed;inset:0;z-index:300;pointer-events:none;place-items:center;background:color-mix(in srgb,var(--accent) 24%,rgba(8,12,20,.6));backdrop-filter:blur(2.8px)}
 #dropOverlay.on{display:grid}
-#dropOverlay .dz{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center;padding:52px 70px;border:3px dashed rgba(255,255,255,.85);border-radius:28px;background:rgba(0,0,0,.28)}
-#dropOverlay .dz b{font-family:'Kanit','Bai Jamjuree',sans-serif;font-size:28px;font-weight:600}
-#dropOverlay .dz span{font-size:15px;opacity:.9}
+#dropOverlay .dz{display:flex;flex-direction:column;align-items:center;gap:9.4px;color:#fff;text-align:center;padding:48.8px 65.6px;border:2.8px dashed rgba(255,255,255,.85);border-radius:26.2px;background:rgba(0,0,0,.28)}
+#dropOverlay .dz b{font-family:'Kanit','Bai Jamjuree',sans-serif;font-size:26.2px;font-weight:600}
+#dropOverlay .dz span{font-size:14.1px;opacity:.9}
 </style>
 </head>
 <body>
@@ -158,8 +159,8 @@
     <div class="flex items-center gap-3 px-1">
       <svg width="32" height="32" viewBox="0 0 26 26"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="color-mix(in srgb,var(--accent) 60%,#000)"/></linearGradient></defs><rect x="1" y="1" width="24" height="24" rx="7" fill="url(#lg)"/><rect x="6" y="8" width="9" height="3" rx="1.5" fill="#fff"/><rect x="10" y="14" width="10" height="3" rx="1.5" fill="#fff"/><rect x="14.2" y="4" width="1.8" height="18" rx=".9" fill="#ff6b6b"/></svg>
       <div>
-        <span class="font-s text-[18px] font-semibold leading-tight block">ทามไลน์เช็คเกอร์</span>
-        <span class="text-[11px] muted">Timeline Checker</span>
+        <span class="font-s text-[16.9px] font-semibold leading-tight block">ทามไลน์เช็คเกอร์</span>
+        <span class="text-[10.3px] muted">Timeline Checker</span>
       </div>
     </div>
     <button id="addBtn" class="btn btn-primary w-full"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>เพิ่มงานใหม่</button>
@@ -215,16 +216,16 @@
 
   <main class="main">
     <div id="printHead"></div>
-    <div id="bkBar" role="status" style="display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:10px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ta) 45%,var(--line));background:color-mix(in srgb,var(--ta) 10%,var(--card))">
+    <div id="bkBar" role="status" style="display:none;align-items:center;gap:9.4px;flex-wrap:wrap;margin-bottom:11.2px;padding:9.4px 13.1px;border-radius:13.1px;border:1px solid color-mix(in srgb,var(--ta) 45%,var(--line));background:color-mix(in srgb,var(--ta) 10%,var(--card))">
       <svg class="ic" viewBox="0 0 24 24" style="color:var(--ta)"><path d="M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
-      <span id="bkTxt" class="text-sm flex-1" style="min-width:220px"></span>
-      <button id="bkNow" type="button" class="btn btn-primary" style="height:34px">สำรองตอนนี้</button>
-      <button id="bkLater" type="button" class="btn btn-ghost" style="height:34px">เตือนอีก 7 วัน</button>
+      <span id="bkTxt" class="text-sm flex-1" style="min-width:206.2px"></span>
+      <button id="bkNow" type="button" class="btn btn-primary" style="height:31.9px">สำรองตอนนี้</button>
+      <button id="bkLater" type="button" class="btn btn-ghost" style="height:31.9px">เตือนอีก 7 วัน</button>
     </div>
     <section class="hero">
       <div>
         <div id="dateTxt" class="text-sm muted"></div>
-        <h1 id="headTxt" class="font-s text-[30px] font-semibold leading-snug mt-1"></h1>
+        <h1 id="headTxt" class="font-s text-[28.1px] font-semibold leading-snug mt-1"></h1>
         <div id="headSub" class="text-sm muted mt-1"></div>
       </div>
       <div id="ring" class="ringwrap"></div>
@@ -232,9 +233,9 @@
     </section>
 
     <div id="toolbar" class="flex flex-wrap items-center gap-2.5 mb-3">
-      <div class="relative flex-1 min-w-[200px]" style="max-width:340px">
+      <div class="relative flex-1 min-w-[187.5px]" style="max-width:318.8px">
         <svg class="ic absolute left-3 top-1/2 -translate-y-1/2 muted" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="ค้นหางาน, ผู้รับผิดชอบ, หมายเหตุ..." class="field" style="padding-left:36px">
+        <input id="q" type="search" placeholder="ค้นหางาน, ผู้รับผิดชอบ, หมายเหตุ..." class="field" style="padding-left:33.8px">
       </div>
       
       <select id="sortSel" class="field" style="width:auto" aria-label="เรียงลำดับงาน">
@@ -257,7 +258,7 @@
         <input id="dRef" type="date" class="field" aria-label="ดูสถานะ ณ วันที่">
         <button id="dNext" class="ib" aria-label="วันถัดไป"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
-      <div id="zoomSeg" class="seg" style="width:180px"><button data-z="14">ย่อ</button><button data-z="26" class="on">ปกติ</button><button data-z="42">ขยาย</button></div>
+      <div id="zoomSeg" class="seg" style="width:168.8px"><button data-z="13">ย่อ</button><button data-z="24" class="on">ปกติ</button><button data-z="39">ขยาย</button></div>
       <button id="sumBtn" class="btn btn-ghost" title="สร้างข้อความสรุปสำหรับส่งทีม"><svg class="ic" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4"/></svg>คัดลอกสรุป</button>
       <button id="wlBtn" class="btn btn-ghost"><svg class="ic" viewBox="0 0 24 24"><path d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 10a4 4 0 100-8 4 4 0 000 8zM21 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8"/></svg>ภาระงาน</button>
       <button id="stBtn" class="btn btn-ghost"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>สถิติ</button>
@@ -274,17 +275,17 @@
   <select id="bulkStatus" class="field"><option value="">เปลี่ยนสถานะ…</option><option value="notstarted">ยังไม่เริ่ม</option><option value="inprogress">กำลังดำเนินการ</option><option value="completed">เสร็จสิ้น</option></select>
   <select id="bulkOwner" class="field"></select>
   <select id="bulkPrio" class="field"><option value="">เปลี่ยนความสำคัญ…</option><option value="high">สูง</option><option value="medium">ปกติ</option><option value="low">ต่ำ</option></select>
-  <span class="inline-flex items-center gap-1.5"><input id="bulkShift" type="number" class="field" style="width:84px" placeholder="± วัน" aria-label="เลื่อนกำหนดกี่วัน"><button id="bulkShiftBtn" type="button" class="btn btn-ghost" style="height:36px">เลื่อนวัน</button></span>
-  <button id="bulkDel" type="button" class="btn btn-ghost" style="height:36px;color:var(--tr)">ลบ</button>
-  <button id="bulkClr" type="button" class="btn btn-ghost" style="height:36px">ยกเลิกการเลือก</button>
+  <span class="inline-flex items-center gap-1.5"><input id="bulkShift" type="number" class="field" style="width:78.8px" placeholder="± วัน" aria-label="เลื่อนกำหนดกี่วัน"><button id="bulkShiftBtn" type="button" class="btn btn-ghost" style="height:33.8px">เลื่อนวัน</button></span>
+  <button id="bulkDel" type="button" class="btn btn-ghost" style="height:33.8px;color:var(--tr)">ลบ</button>
+  <button id="bulkClr" type="button" class="btn btn-ghost" style="height:33.8px">ยกเลิกการเลือก</button>
 </div>
 
 <div id="toast" class="toast"></div>
 
-<dialog id="sumDlg" style="width:min(640px,96vw)"><div class="p-6">
+<dialog id="sumDlg" style="width:min(600px,96vw)"><div class="p-6">
   <h3 class="font-s text-lg font-semibold">สรุปรายงานสำหรับส่งทีม</h3>
   <label class="flex items-center gap-2 text-sm mt-3 cursor-pointer"><input id="sumGrp" type="checkbox" style="accent-color:var(--accent)"> จัดกลุ่มตามผู้รับผิดชอบ</label>
-  <textarea id="sumTxt" class="field mt-3" rows="14" style="height:auto;padding:12px;line-height:1.55;font-family:inherit" aria-label="ข้อความสรุป"></textarea>
+  <textarea id="sumTxt" class="field mt-3" rows="14" style="height:auto;padding:11.2px;line-height:1.55;font-family:inherit" aria-label="ข้อความสรุป"></textarea>
   <p id="sumMsg" class="text-sm mt-2" style="min-height:1.25rem;color:var(--muted)"></p>
   <div class="flex justify-end gap-2 mt-3"><button id="sumClose" type="button" class="btn btn-ghost">ปิด</button><button id="sumCopy" type="button" class="btn btn-primary">คัดลอกข้อความ</button></div>
 </div></dialog>
@@ -292,7 +293,7 @@
 <dialog id="wlDlg" class="wide"><div class="p-6">
   <div class="flex items-start justify-between gap-4"><div><h3 class="font-s text-lg font-semibold">ภาระงานต่อคน</h3>
     <p class="text-sm muted mt-1">จำนวนงานที่ยังไม่เสร็จและซ้อนกันในแต่ละสัปดาห์ (10 สัปดาห์ถัดไป เริ่มจากสัปดาห์นี้)</p></div>
-    <label class="text-sm muted flex items-center gap-2 shrink-0">งานซ้อนเกิน <input id="wlCap" type="number" min="1" max="50" class="field" style="width:64px;height:36px;text-align:center"> งาน = หนัก</label></div>
+    <label class="text-sm muted flex items-center gap-2 shrink-0">งานซ้อนเกิน <input id="wlCap" type="number" min="1" max="50" class="field" style="width:60px;height:33.8px;text-align:center"> งาน = หนัก</label></div>
   <div id="wlBody" class="body mt-4"></div>
   <div class="flex justify-end mt-4"><button id="wlClose" type="button" class="btn btn-ghost">ปิด</button></div>
 </div></dialog>
@@ -303,7 +304,7 @@
   <div class="flex justify-end mt-4"><button id="stClose" type="button" class="btn btn-ghost">ปิด</button></div>
 </div></dialog>
 
-<dialog id="hsDlg" style="width:min(680px,96vw)"><div class="p-6">
+<dialog id="hsDlg" style="width:min(637.5px,96vw)"><div class="p-6">
   <h3 class="font-s text-lg font-semibold">ประวัติการเปลี่ยนแปลง</h3>
   <p class="text-sm muted mt-1">บันทึกการเพิ่ม แก้ไข ลบ และเลื่อนวันอัตโนมัติ เก็บในเบราว์เซอร์นี้ล่าสุด 400 รายการ</p>
   <div id="hsBody" class="mt-3" style="max-height:62vh;overflow:auto"></div>
@@ -342,7 +343,7 @@
   </form>
 </dialog>
 
-<dialog id="peopleDlg" style="width:min(480px,94vw)"><div class="p-6">
+<dialog id="peopleDlg" style="width:min(450px,94vw)"><div class="p-6">
   <h3 class="font-s text-lg font-semibold">จัดการผู้รับผิดชอบ</h3>
   <p class="text-sm muted mt-1">เพิ่มสมาชิกทีมไว้เลือกเป็นผู้รับผิดชอบตอนสร้างงาน หรือนำออกเมื่อไม่ได้ร่วมงานแล้ว (พิมพ์ชื่อใหม่ในฟอร์มงานก็เพิ่มให้อัตโนมัติ)</p>
   <div class="flex gap-2 mt-4"><input id="pName" class="field" placeholder="ชื่อผู้รับผิดชอบใหม่" maxlength="40"><button id="pAdd" type="button" class="btn btn-primary">เพิ่ม</button></div>
@@ -351,17 +352,17 @@
   <div class="flex justify-end mt-5"><button id="pClose" type="button" class="btn btn-ghost">ปิด</button></div>
 </div></dialog>
 
-<dialog id="rmDlg" style="width:min(440px,94vw)"><div class="p-6">
+<dialog id="rmDlg" style="width:min(412.5px,94vw)"><div class="p-6">
   <h3 id="rmTitle" class="font-s text-lg font-semibold"></h3>
   <p id="rmDesc" class="text-sm muted mt-1"></p>
   <label class="lbl mt-4">ย้ายงานเหล่านี้ไปให้<select id="rmTo" class="field"></select></label>
   <div class="flex justify-end gap-2 mt-5"><button id="rmCancel" type="button" class="btn btn-ghost">ยกเลิก</button><button id="rmOk" type="button" class="btn btn-primary">นำออก</button></div>
 </div></dialog>
 
-<dialog id="kbdDlg" style="width:min(560px,94vw)"><div class="p-6">
+<dialog id="kbdDlg" style="width:min(525px,94vw)"><div class="p-6">
   <h3 class="font-s text-lg font-semibold">คีย์ลัด</h3>
   <p class="text-sm muted mt-1">ใช้ได้เมื่อไม่ได้พิมพ์อยู่ในช่องกรอกข้อมูล และใช้ได้กับคีย์บอร์ดภาษาไทยด้วย</p>
-  <div class="grid gap-x-8 gap-y-4 mt-4" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+  <div class="grid gap-x-8 gap-y-4 mt-4" style="grid-template-columns:repeat(auto-fit,minmax(206.2px,1fr))">
     <div><div class="text-xs font-semibold muted mb-1.5">งาน</div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>เพิ่มงานใหม่</span><kbd>N</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ค้นหางาน</span><kbd>/</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ล้างและออกจากช่องค้นหา</span><kbd>Esc</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>เลิกทำ (⌘ + Z บน Mac)</span><kbd>Ctrl + Z</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>เลือกงานทั้งหมดที่แสดง</span><kbd>A</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ยกเลิกการเลือกงาน</span><kbd>Esc</kbd></div></div>
     <div><div class="text-xs font-semibold muted mb-1.5">กรอง</div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ทั้งหมด</span><kbd>1</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>กำลังทำ</span><kbd>2</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ใกล้กำหนด</span><kbd>3</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ล่าช้า</span><kbd>4</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>เสร็จแล้ว</span><kbd>5</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ล้างตัวกรองทั้งหมด</span><kbd>X</kbd></div></div>
     <div><div class="text-xs font-semibold muted mb-1.5">มุมมอง</div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ไปที่วันนี้</span><kbd>T</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ย้อนไป 1 วัน</span><kbd>[</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ถัดไป 1 วัน</span><kbd>]</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ย่อไทม์ไลน์</span><kbd>-</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ขยายไทม์ไลน์</span><kbd>+</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>ซ่อน / แสดงรายการงาน</span><kbd>L</kbd></div><div class="flex items-center justify-between gap-3 py-1 text-sm"><span>สลับธีมสว่าง / มืด</span><kbd>D</kbd></div></div>
@@ -369,36 +370,36 @@
   </div>
   <div class="flex justify-end mt-5"><button id="kbdClose" type="button" class="btn btn-ghost">ปิด</button></div>
 </div></dialog>
-<dialog id="holDlg" style="width:min(460px,94vw)"><div class="p-6">
+<dialog id="holDlg" style="width:min(431.2px,94vw)"><div class="p-6">
   <h3 class="font-s text-lg font-semibold">ตั้งวันหยุด</h3>
   <p class="text-sm muted mt-1">เพิ่มวันหยุดนักขัตฤกษ์หรือวันหยุดบริษัท (เสาร์-อาทิตย์ถือเป็นวันหยุดอยู่แล้ว) ใช้เมื่อเปิด “นับเฉพาะวันทำการ”</p>
-  <div class="flex flex-wrap gap-2 mt-4"><input id="holDate" type="date" class="field" style="width:auto" aria-label="วันที่"><input id="holName" type="text" class="field" placeholder="ชื่อวันหยุด (ไม่บังคับ)" maxlength="60" style="flex:1;min-width:150px;width:auto" aria-label="ชื่อวันหยุด"><button id="holAdd" type="button" class="btn btn-primary">เพิ่ม</button></div>
+  <div class="flex flex-wrap gap-2 mt-4"><input id="holDate" type="date" class="field" style="width:auto" aria-label="วันที่"><input id="holName" type="text" class="field" placeholder="ชื่อวันหยุด (ไม่บังคับ)" maxlength="60" style="flex:1;min-width:140.6px;width:auto" aria-label="ชื่อวันหยุด"><button id="holAdd" type="button" class="btn btn-primary">เพิ่ม</button></div>
   <div id="holList" class="flex flex-wrap gap-2 mt-4"></div>
-  <details id="calDet" class="mt-4" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px">
+  <details id="calDet" class="mt-4" style="border:1px solid var(--line);border-radius:11.2px;padding:9.4px 11.2px">
     <summary class="text-sm font-semibold cursor-pointer">นำเข้าจากปฏิทิน BPK ปี 2570 / 2027</summary>
     <p class="text-xs muted mt-2 leading-snug">อ่านจากไฟล์ calendar-2027.pdf (ไฟล์เป็นภาพสแกน) ติ๊กไว้ให้เฉพาะวันหยุดราชการที่ตรงกับวันจันทร์-ศุกร์ ส่วนวันสำคัญอื่นเลือกเพิ่มเองได้ ปฏิทินนี้ไม่ได้ระบุวันหยุดชดเชยและบางวัน (เช่น วันจักรี) จึงควรเทียบกับประกาศทางการอีกครั้ง</p>
-    <div id="calList" class="mt-2 flex flex-col gap-0.5" style="max-height:300px;overflow-y:auto"></div>
-    <div class="flex justify-end mt-2"><button id="calAdd" type="button" class="btn btn-primary" style="height:36px">เพิ่มวันที่เลือก</button></div>
+    <div id="calList" class="mt-2 flex flex-col gap-0.5" style="max-height:281.2px;overflow-y:auto"></div>
+    <div class="flex justify-end mt-2"><button id="calAdd" type="button" class="btn btn-primary" style="height:33.8px">เพิ่มวันที่เลือก</button></div>
   </details>
   <div class="flex justify-end mt-5"><button id="holClose" type="button" class="btn btn-ghost">ปิด</button></div>
 </div></dialog>
 
-<dialog id="helpDlg" style="width:min(740px,94vw)">
+<dialog id="helpDlg" style="width:min(693.8px,94vw)">
   <div class="flex items-center justify-between px-7 pt-6 pb-3" style="border-bottom:1px solid var(--line)">
     <h2 class="font-s text-xl font-bold">คู่มือการใช้งาน (ฉบับอัปเดต)</h2>
     <button type="button" id="helpClose" class="ib" aria-label="ปิด"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="px-7 py-5 space-y-5 text-[14.5px] leading-relaxed" style="max-height:74vh;overflow:auto">
+  <div class="px-7 py-5 space-y-5 text-[13.6px] leading-relaxed" style="max-height:74vh;overflow:auto">
     <p class="muted">ทามไลน์เช็คเกอร์ช่วยติดตามกำหนดส่งของงานแต่ละงาน พร้อมจัดระดับความสำคัญ ลากเลื่อนวันบนกราฟ และย้อนดูสถานะย้อนหลังได้</p>
 
-    <section><h3 class="font-s text-[16px] font-semibold mb-1.5">1. การจัดการงานและระดับความสำคัญ</h3>
+    <section><h3 class="font-s text-[15px] font-semibold mb-1.5">1. การจัดการงานและระดับความสำคัญ</h3>
       <ul class="list-disc pl-5 space-y-1">
         <li>กด <b>เพิ่มงานใหม่</b> กรอกชื่องาน ผู้รับผิดชอบ ระดับความสำคัญ (สูง / ปกติ / ต่ำ) วันที่เริ่ม–สิ้นสุด สถานะ และหมายเหตุ</li>
         <li><b>เลื่อนวันอย่างรวดเร็ว (Drag-to-Move):</b> คลิกค้างที่แถบงานบนตารางทามไลน์แล้วลากซ้ายหรือขวาเพื่อเลื่อนวันเริ่มและวันสิ้นสุดได้ทันที (หากคลิกเฉยๆ จะเปิดหน้าแก้ไข)</li>
         <li><b>ทำสำเนา (Duplicate):</b> เอาเมาส์วางบนแถวงานแล้วกดปุ่มคัดลอก เพื่อสร้างงานลักษณะเดียวกันอย่างรวดเร็ว</li>
       </ul></section>
 
-    <section><h3 class="font-s text-[16px] font-semibold mb-1.5">2. ความหมายของสีและสถานะ</h3>
+    <section><h3 class="font-s text-[15px] font-semibold mb-1.5">2. ความหมายของสีและสถานะ</h3>
       <ul class="space-y-1">
         <li><i class="inline-block w-3 h-3 rounded-full align-middle mr-2" style="background:#2f6fdb"></i><b>ตามแผน</b> ยังมีเวลาเหลือมากกว่าเกณฑ์แจ้งเตือน</li>
         <li><i class="inline-block w-3 h-3 rounded-full align-middle mr-2" style="background:#e8a317"></i><b>ใกล้กำหนด</b> เหลือเวลาไม่เกินจำนวนวันที่ตั้งไว้ (ปรับได้ในกล่อง “เกณฑ์แจ้งเตือนใกล้กำหนด”)</li>
@@ -406,13 +407,13 @@
         <li><i class="inline-block w-3 h-3 rounded-full align-middle mr-2" style="background:#2f9461"></i><b>เสร็จสิ้น</b> งานที่เสร็จแล้ว (ระบบบันทึกวันที่กดเสร็จไว้สำหรับย้อนดูอดีต)</li>
       </ul></section>
 
-    <section><h3 class="font-s text-[16px] font-semibold mb-1.5">3. ย้อนดูทามไลน์รายวัน (Time-Travel)</h3>
+    <section><h3 class="font-s text-[15px] font-semibold mb-1.5">3. ย้อนดูทามไลน์รายวัน (Time-Travel)</h3>
       <ul class="list-disc pl-5 space-y-1">
         <li>ใช้ปุ่ม ◀ ▶ หรือช่องเลือกวันที่บนแถบเครื่องมือ เพื่อย้อนดูสถานะ ณ วันที่ผ่านมา เส้นแดง การ์ดสรุป และวงแหวน % จะคำนวณใหม่ตามวันที่เลือก</li>
         <li>กด <b>ไปที่วันนี้</b> เพื่อกลับสู่ปัจจุบัน</li>
       </ul></section>
 
-    <section><h3 class="font-s text-[16px] font-semibold mb-1.5">4. นำเข้า ส่งออก และสำรองข้อมูล</h3>
+    <section><h3 class="font-s text-[15px] font-semibold mb-1.5">4. นำเข้า ส่งออก และสำรองข้อมูล</h3>
       <ul class="list-disc pl-5 space-y-1">
         <li><b>ดาวน์โหลดไฟล์ตัวอย่าง (.xlsx):</b> โหลดไฟล์ต้นแบบที่มีหัวคอลัมน์มาตรฐาน (ชื่องาน, ผู้รับผิดชอบ, ความสำคัญ, วันที่เริ่มต้น, วันที่สิ้นสุด, สถานะ, หมายเหตุ) ไปกรอกข้อมูลได้ทันที</li>
         <li><b>นำเข้า Excel / CSV:</b> รองรับทั้งวันที่ <code>2026-11-27</code>, <code>27/11/2026</code> และปี พ.ศ.</li>
@@ -423,7 +424,7 @@
 
 <script>
 const KEY='timeline-checker-v1', CFG='timeline-checker-cfg', TKEY='timeline-checker-theme';
-const DAY=86400000, HH=60; let LW=726; var sel=new Set(); var lastMin=null,lastPx=0,focusId=null;
+const DAY=86400000, HH=56; let LW=680; var sel=new Set(); var lastMin=null,lastPx=0,focusId=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -445,10 +446,10 @@ const IC_DEL='<svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 
 const AV=['#2f6fdb','#0d9488','#9333ea','#db2777','#ea580c','#0891b2','#65a30d','#4f46e5'];
 const avc=x=>{let h=0;for(const c of x)h=(h*31+c.charCodeAt(0))>>>0;return AV[h%AV.length]};
 const ini=x=>Array.from(String(x).trim().replace(/^[เแโใไ]+/,''))[0]||'?';
-let tasks=[], cfg={soon:3}, fStatus='all', fStage='all', fOwner='', fPrio='all', sortBy='start', px=26, editId=null, formStatus='notstarted', formPrio='medium', firstScroll=true, todayXs=0, ref=today;
+let tasks=[], cfg={soon:3}, fStatus='all', fStage='all', fOwner='', fPrio='all', sortBy='start', px=24, editId=null, formStatus='notstarted', formPrio='medium', firstScroll=true, todayXs=0, ref=today;
 
 let toastT;
-function toast(msg,undoable){const el=$('toast');el.textContent=msg;if(undoable){const b=document.createElement('button');b.textContent='เลิกทำ';b.style.cssText='margin-left:14px;font-weight:700;text-decoration:underline';b.onclick=()=>{undo();el.classList.remove('show')};el.appendChild(b)}el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),undoable?6000:2600)}
+function toast(msg,undoable){const el=$('toast');el.textContent=msg;if(undoable){const b=document.createElement('button');b.textContent='เลิกทำ';b.style.cssText='margin-left:13.1px;font-weight:700;text-decoration:underline';b.onclick=()=>{undo();el.classList.remove('show')};el.appendChild(b)}el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),undoable?6000:2600)}
 
 /* ชื่อวันหยุด (null ถ้าไม่ใช่วันหยุดที่ตั้งไว้) */
 function holName(d){const k=iso(d);return (cfg.hol||[]).includes(k)?((cfg.holN||{})[k]||'วันหยุด'):null}
@@ -493,15 +494,15 @@ function renderSide(){
     ['overdue','ล่าช้า',COL.overdue,'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/>'],
     ['completed','เสร็จแล้ว',COL.completed,'<path d="M5 12.5l4.5 4.5L19 7.5"/>']];
   $('tiles').innerHTML=tl.map(([k,l,col,p])=>`<button class="tile ${fStatus===k?'on':''}" data-f="${k}" title="คลิกเพื่อกรองเฉพาะ “${l}”" aria-pressed="${fStatus===k}" style="--c:${col}${k==='overdue'&&c.overdue?';background:color-mix(in srgb,'+col+' 8%,var(--card))':''}">
-    <span class="ti"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px">${p}</svg></span>
-    <span><span class="block font-s text-[24px] leading-none font-semibold">${c[k]}</span><span class="block text-[13px] muted mt-1">${l}</span></span></button>`).join('');
+    <span class="ti"><svg class="ic" viewBox="0 0 24 24" style="width:18.8px;height:18.8px">${p}</svg></span>
+    <span><span class="block font-s text-[22.5px] leading-none font-semibold">${c[k]}</span><span class="block text-[12.2px] muted mt-1">${l}</span></span></button>`).join('');
   $('tiles').querySelectorAll('button').forEach(b=>b.onclick=()=>{fStatus=b.dataset.f;render()});
 
   syncPeople();const ow={};vis().forEach(t=>ow[t.owner]=(ow[t.owner]||0)+1);
   if(fOwner&&!cfg.people.includes(fOwner))fOwner='';
   const owners=cfg.people.slice().sort((a,b)=>a.localeCompare(b,'th'));
   $('ownerList').innerHTML=owners.map(o=>`<option value="${esc(o)}">`).join('');
-  const grp='<svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 10a4 4 0 100-8 4 4 0 000 8z"/></svg>';
+  const grp='<svg class="ic" viewBox="0 0 24 24" style="width:12.2px;height:12.2px"><path d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 10a4 4 0 100-8 4 4 0 000 8z"/></svg>';
   $('navOwner').innerHTML=['',...owners].map(o=>`<button class="nav ${fOwner===o?'on':''}" data-o="${esc(o)}">
     <span class="av sm" style="background:${o?avc(o):'var(--muted)'}">${o?esc(ini(o)):grp}</span>${o?esc(o):'ทุกคน'}<span class="n">${o?(ow[o]||0):vis().length}</span></button>`).join('');
   $('navOwner').querySelectorAll('button').forEach(b=>b.onclick=()=>{fOwner=b.dataset.o;render()});
@@ -509,7 +510,7 @@ function renderSide(){
 
   const past=ref.getTime()!==today.getTime();
   $('dateTxt').innerHTML=ref.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+
-    (past?' <span class="chip" style="background:color-mix(in srgb,#f5a524 20%,transparent);color:var(--ta);margin-left:6px">ย้อนดูสถานะ ณ วันนี้ในอดีต</span>':'');
+    (past?' <span class="chip" style="background:color-mix(in srgb,#f5a524 20%,transparent);color:var(--ta);margin-left:5.6px">ย้อนดูสถานะ ณ วันนี้ในอดีต</span>':'');
   $('dRef').max=iso(today);$('dRef').value=iso(ref);$('dNext').disabled=!past;
   let h;
   if(!c.all)h='ยังไม่มีงานในทามไลน์';
@@ -522,7 +523,7 @@ function renderSide(){
   const C=2*Math.PI*40;let off=0;const KS=['completed','ontrack','soon','overdue'];
   if(!$('ring').firstChild){
     $('ring').innerHTML=`<svg viewBox="0 0 100 100" width="108" height="108"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--line)" stroke-width="11"/>${KS.map(k=>`<circle class="rseg" data-k="${k}" cx="50" cy="50" r="40" fill="none" stroke="${COL[k]}" stroke-width="11" transform="rotate(-90 50 50)" style="stroke-dasharray:0 ${C};stroke-dashoffset:0;opacity:0"/>`).join('')}</svg>
-      <div class="ringtxt"><span id="ringPct" class="font-s text-[23px] font-semibold">0%</span><span class="text-xs muted">เสร็จแล้ว</span></div>`;
+      <div class="ringtxt"><span id="ringPct" class="font-s text-[21.6px] font-semibold">0%</span><span class="text-xs muted">เสร็จแล้ว</span></div>`;
     void $('ring').offsetWidth;
   }
   KS.forEach(k=>{const len=c.all?c[k]/c.all*C:0;const el=$('ring').querySelector(`[data-k="${k}"]`);
@@ -584,19 +585,19 @@ function renderBoard(){
   if(!V.length){$('board').innerHTML=empty(tasks.length?'ยังไม่มีงานในวันที่เลือก':'ยังไม่มีงานในทามไลน์','กด “เพิ่มงานใหม่” หรือนำเข้าไฟล์ Excel / CSV เพื่อเริ่มติดตาม');return}
   if(!list.length){$('board').innerHTML=empty('ไม่พบงานที่ตรงกับตัวกรอง','ลองเปลี่ยนคำค้นหา หรือกด “ล้างตัวกรอง” เพื่อดูงานทั้งหมด');return}
 
-  LW=collapsed?68:Math.max(480,Math.min(560,Math.round($('board').clientWidth*0.38)));
+  LW=collapsed?64:Math.max(450,Math.min(525,Math.round($('board').clientWidth*0.38)));
   let min=ref,max=today;
   V.forEach(t=>{const s=parse(t.start),e=parse(t.end);if(s<min)min=s;if(e>max)max=e});
   min=addD(min,-3);max=addD(max,7);
-  const n=diff(max,min)+1, W=n*px, ROW=66;
+  const n=diff(max,min)+1, W=n*px, ROW=62;
   const days=[...Array(n)].map((_,i)=>addD(min,i));
 
   const months=[];days.forEach(d=>{const k=d.getFullYear()+'-'+d.getMonth();const m=months[months.length-1];
     if(m&&m.k===k)m.n++;else months.push({k,n:1,d})});
-  const mRow=months.map(m=>`<div class="shrink-0 px-3 text-[13px] font-semibold overflow-hidden whitespace-nowrap" style="width:${m.n*px}px;line-height:30px;border-left:1px solid var(--line)">${m.d.toLocaleDateString('th-TH',{month:'long',year:'numeric'})}</div>`).join('');
+  const mRow=months.map(m=>`<div class="shrink-0 px-3 text-[12.2px] font-semibold overflow-hidden whitespace-nowrap" style="width:${m.n*px}px;line-height:28.1px;border-left:1px solid var(--line)">${m.d.toLocaleDateString('th-TH',{month:'long',year:'numeric'})}</div>`).join('');
   const dRow=days.map(d=>{const t=d.getTime()===ref.getTime(),rt=d.getTime()===today.getTime()&&!t;
     const show=px>=22||d.getDate()===1||d.getDate()%5===0;const hn=holName(d);
-    return `<div class="shrink-0 grid place-items-center text-[13px] muted" style="width:${px}px;height:30px${hn?';box-shadow:inset 0 -3px 0 #e8a317':''}"${hn?` data-tip="${esc(hn)}"`:''}>${t?`<span class="today-n">${d.getDate()}</span>`:rt?`<span class="real-n" title="วันนี้">${d.getDate()}</span>`:(show?d.getDate():'')}</div>`}).join('');
+    return `<div class="shrink-0 grid place-items-center text-[12.2px] muted" style="width:${px}px;height:28.1px${hn?';box-shadow:inset 0 -2.8px 0 #e8a317':''}"${hn?` data-tip="${esc(hn)}"`:''}>${t?`<span class="today-n">${d.getDate()}</span>`:rt?`<span class="real-n" title="วันนี้">${d.getDate()}</span>`:(show?d.getDate():'')}</div>`}).join('');
 
   let ov='';
   days.forEach((d,i)=>{
@@ -618,40 +619,40 @@ function renderBoard(){
     const riskTag=risk?'<span class="prio-badge" style="background:color-mix(in srgb,#f5a524 24%,transparent);color:var(--ta)" title="เวลาผ่านไปมากกว่าความคืบหน้า">เสี่ยง</span>':'';
     const lateD=s.k==='overdue'?diff(ref,ed):0, lateW=lateD*px+px/2;
     states[t.id]={k:s.k,el};
-    const pctLbl=hasP&&!lateD?`<div class="lt" style="left:${left+w+16}px;color:var(--muted)">${t.pct}%</div>`:'';
+    const pctLbl=hasP&&!lateD?`<div class="lt" style="left:${left+w+15}px;color:var(--muted)">${t.pct}%</div>`:'';
     const tip=`${t.name} [${PRIO_TH[p]}]\n${fmtF(sd)} – ${fmtF(ed)}\n${s.label}${s.k==='completed'?'':' ('+s.note+')'}${t.note?'\nหมายเหตุ: '+t.note:''}\n(ลากซ้าย-ขวาเพื่อเลื่อนวัน หรือคลิกเพื่อแก้ไข)`;
     const pTag=p==='high'?`<span class="prio-badge" style="background:color-mix(in srgb,#d8393b 15%,transparent);color:var(--tr)">สูง</span>`:p==='low'?`<span class="prio-badge" style="background:var(--hdr);color:var(--muted)">ต่ำ</span>`:'';
     return `<div class="row group flex${i%2?' alt':''}${sel.has(t.id)?' sel':''}" data-id="${t.id}" style="height:${ROW}px;--c:${col};--tx:var(${TX[s.k]})">
-      <div class="sticky-l shrink-0 flex items-center gap-2.5 pl-3 pr-3" style="width:${LW}px;border-left:4px solid var(--c)">
-        ${collapsed?`<div class="av mx-auto" style="width:34px;height:34px;font-size:14px;background:${avc(t.owner)}" data-tip="${esc(t.name+'\n'+t.owner+' · '+(s.k==='completed'?'เสร็จสิ้น':s.note))}">${esc(ini(t.owner))}</div>`:`
-        <input type="checkbox" class="rowchk" data-id="${t.id}" ${sel.has(t.id)?'checked':''} aria-label="เลือกงาน" style="accent-color:var(--accent);width:16px;height:16px;flex-shrink:0;cursor:pointer">
-        <div class="av" style="width:32px;height:32px;font-size:14px;background:${avc(t.owner)}" title="${esc(t.owner)}">${esc(ini(t.owner))}</div>
+      <div class="sticky-l shrink-0 flex items-center gap-2.5 pl-3 pr-3" style="width:${LW}px;border-left:3.8px solid var(--c)">
+        ${collapsed?`<div class="av mx-auto" style="width:31.9px;height:31.9px;font-size:13.1px;background:${avc(t.owner)}" data-tip="${esc(t.name+'\n'+t.owner+' · '+(s.k==='completed'?'เสร็จสิ้น':s.note))}">${esc(ini(t.owner))}</div>`:`
+        <input type="checkbox" class="rowchk" data-id="${t.id}" ${sel.has(t.id)?'checked':''} aria-label="เลือกงาน" style="accent-color:var(--accent);width:15px;height:15px;flex-shrink:0;cursor:pointer">
+        <div class="av" style="width:30px;height:30px;font-size:13.1px;background:${avc(t.owner)}" title="${esc(t.owner)}">${esc(ini(t.owner))}</div>
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2">
-            <span class="text-[16px] font-medium truncate" data-tip="${esc(t.name)}" data-trunc="1">${esc(t.name)}</span>
+            <span class="text-[15px] font-medium truncate" data-tip="${esc(t.name)}" data-trunc="1">${esc(t.name)}</span>
             ${pTag}${riskTag}
           </div>
-          <div class="text-[13.5px] muted truncate mt-0.5" data-tip="${esc(t.owner+(t.note?' · '+t.note:''))}" data-trunc="1">${esc(t.owner)}${t.note?` · <span class="opacity-80">${esc(t.note)}</span>`:''}</div>
+          <div class="text-[12.7px] muted truncate mt-0.5" data-tip="${esc(t.owner+(t.note?' · '+t.note:''))}" data-trunc="1">${esc(t.owner)}${t.note?` · <span class="opacity-80">${esc(t.note)}</span>`:''}</div>
         </div>
-        <div class="shrink-0 text-[13.5px] leading-snug" style="width:78px"><div class="muted">${fmtS(sd)}</div><div>– ${fmtS(ed)}</div></div>
-        <div class="shrink-0 leading-snug" style="width:112px"><span class="chip" style="background:color-mix(in srgb,var(--c) 17%,transparent);color:var(--tx)">${s.k==='completed'?'✓ ':''}${esc(s.note)}</span>
-          <div class="text-[12.5px] muted mt-1 pl-0.5">${s.k==='completed'?'&nbsp;':STAT_TH[s.st]}</div></div>
-        <div class="absolute right-2 top-1/2 -translate-y-1/2 flex rounded-xl px-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity" style="background:var(--rb);box-shadow:0 2px 10px -2px rgba(0,0,0,.25),0 0 0 1px var(--line)">
+        <div class="shrink-0 text-[12.7px] leading-snug" style="width:73.1px"><div class="muted">${fmtS(sd)}</div><div>– ${fmtS(ed)}</div></div>
+        <div class="shrink-0 leading-snug" style="width:105px"><span class="chip" style="background:color-mix(in srgb,var(--c) 17%,transparent);color:var(--tx)">${s.k==='completed'?'✓ ':''}${esc(s.note)}</span>
+          <div class="text-[11.7px] muted mt-1 pl-0.5">${s.k==='completed'?'&nbsp;':STAT_TH[s.st]}</div></div>
+        <div class="absolute right-2 top-1/2 -translate-y-1/2 flex rounded-xl px-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity" style="background:var(--rb);box-shadow:0 2px 9.4px -2px rgba(0,0,0,.25),0 0 0 1px var(--line)">
           <button data-edit="${t.id}" class="ib" title="แก้ไข" aria-label="แก้ไข">${IC_EDIT}</button>
           <button data-dup="${t.id}" class="ib" title="ทำสำเนา" aria-label="ทำสำเนา">${IC_DUP}</button>
           <button data-del="${t.id}" class="ib ib-del" title="ลบ" aria-label="ลบ">${IC_DEL}</button></div>`}
       </div>
       <div class="tl relative shrink-0" style="width:${W}px">
         <div class="bw" data-bar="${t.id}" data-tip="${esc(tip)}" style="left:${left}px;width:${w}px"><i class="trk"></i><i class="fl" style="width:${el*100}%"></i><i class="dm"></i></div>
-        ${pctLbl}${lateD?`<div class="ext" style="left:${left+w+10}px;width:${Math.max(lateW-10,0)}px"></div>${lateW>=110?`<div class="lt" style="left:${left+w+18}px">${s.note}</div>`:''}`:''}
+        ${pctLbl}${lateD?`<div class="ext" style="left:${left+w+9}px;width:${Math.max(lateW-9,0)}px"></div>${lateW>=103?`<div class="lt" style="left:${left+w+17}px">${s.note}</div>`:''}`:''}
       </div></div>`}).join('');
 
   const _sl=$('board').scrollLeft,_st=$('board').scrollTop;
   $('board').innerHTML=`<div class="relative" style="width:${LW+W}px">
     <div class="sticky top-0 z-20 flex" style="height:${HH}px;background:var(--hdr);border-bottom:1px solid var(--line)">
-      <div class="sticky-l shrink-0 flex items-center gap-2.5 pl-3 pr-3 text-[14px] font-semibold muted" style="width:${LW}px;background:var(--hdr);border-left:4px solid transparent">
+      <div class="sticky-l shrink-0 flex items-center gap-2.5 pl-3 pr-3 text-[13.1px] font-semibold muted" style="width:${LW}px;background:var(--hdr);border-left:3.8px solid transparent">
         ${collapsed?`<button id="panelToggle" class="ib mx-auto" data-tip="แสดงรายการงาน" aria-label="แสดงรายการงาน">${IC_EXP}</button>`:`
-        <input type="checkbox" id="selAll" aria-label="เลือกทั้งหมด" style="accent-color:var(--accent);width:16px;height:16px;flex-shrink:0;cursor:pointer"><div style="width:32px"></div><div class="flex-1">งานและผู้รับผิดชอบ</div><div style="width:78px">กำหนด</div><div style="width:112px">สถานะ</div>
+        <input type="checkbox" id="selAll" aria-label="เลือกทั้งหมด" style="accent-color:var(--accent);width:15px;height:15px;flex-shrink:0;cursor:pointer"><div style="width:30px"></div><div class="flex-1">งานและผู้รับผิดชอบ</div><div style="width:73.1px">กำหนด</div><div style="width:105px">สถานะ</div>
         <button id="panelToggle" class="ib" data-tip="ซ่อนรายการงาน (ขยายไทม์ไลน์)" aria-label="ซ่อนรายการงาน">${IC_COLL}</button>`}</div>
       <div class="shrink-0" style="width:${W}px"><div class="flex">${mRow}</div><div class="flex">${dRow}</div></div>
     </div>
@@ -735,7 +736,7 @@ function renderBoard(){
   });
 
   const bd2=$('board');
-  if(firstScroll){bd2.scrollLeft=Math.max(0,todayXs-260);firstScroll=false}
+  if(firstScroll){bd2.scrollLeft=Math.max(0,todayXs-244);firstScroll=false}
   else{bd2.scrollLeft=Math.max(0,_sl+(lastMin&&lastPx===px?diff(lastMin,min)*px:0));bd2.scrollTop=_st}
   lastMin=min;lastPx=px;
   if(focusId){const f=focusId;focusId=null;revealRow(f)}
@@ -902,7 +903,7 @@ $('restoreFile').addEventListener('change',async e=>{
 /* ---------- ลากไฟล์มาวางเพื่อนำเข้า / กู้คืน ---------- */
 (()=>{
   const ov=document.createElement('div');ov.id='dropOverlay';
-  ov.innerHTML='<div class="dz"><svg class="ic" viewBox="0 0 24 24" style="width:46px;height:46px"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><b>วางไฟล์ที่นี่</b><span>Excel / CSV เพื่อนำเข้างาน หรือ JSON เพื่อกู้คืนข้อมูลสำรอง</span></div>';
+  ov.innerHTML='<div class="dz"><svg class="ic" viewBox="0 0 24 24" style="width:43.1px;height:43.1px"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><b>วางไฟล์ที่นี่</b><span>Excel / CSV เพื่อนำเข้างาน หรือ JSON เพื่อกู้คืนข้อมูลสำรอง</span></div>';
   document.body.appendChild(ov);
   let depth=0;
   const hasFiles=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');
@@ -963,7 +964,7 @@ $('prioSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   fPrio=b.dataset.p;$('prioSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderBoard()});
 $('zoomSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   px=+b.dataset.z;$('zoomSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));firstScroll=true;renderBoard()});
-$('todayBtn').onclick=()=>{if(ref.getTime()!==today.getTime())setRef(today);else $('board').scrollTo({left:Math.max(0,todayXs-260),behavior:'smooth'})};
+$('todayBtn').onclick=()=>{if(ref.getTime()!==today.getTime())setRef(today);else $('board').scrollTo({left:Math.max(0,todayXs-244),behavior:'smooth'})};
 $('dPrev').onclick=()=>setRef(addD(ref,-1));
 $('dNext').onclick=()=>setRef(addD(ref,1));
 $('dRef').addEventListener('change',e=>{if(e.target.value)setRef(parse(e.target.value))});
@@ -1069,7 +1070,7 @@ function renderHol(){
   cfg.hol=cfg.hol||[];cfg.holN=cfg.holN||{};
   CAL27.forEach(([d,n])=>{if(cfg.hol.includes(d)&&!cfg.holN[d])cfg.holN[d]=n});
   const h=cfg.hol.slice().sort();$('holN').textContent=h.length;if($('calList'))renderCal();
-  $('holList').innerHTML=h.length?h.map(x=>{const n=cfg.holN[x];return `<span style="display:inline-flex;gap:8px;align-items:center;padding:3px 6px 3px 12px;border-radius:999px;background:var(--hdr);border:1px solid var(--line);font-size:13px">${fmtF(parse(x))}${n?` · ${esc(n)}`:''}<button type="button" data-h="${x}" aria-label="ลบวันหยุด" style="width:20px;height:20px;border-radius:50%;color:var(--muted)">×</button></span>`}).join(''):'<span class="text-sm muted">ยังไม่ได้ตั้งวันหยุด</span>';
+  $('holList').innerHTML=h.length?h.map(x=>{const n=cfg.holN[x];return `<span style="display:inline-flex;gap:7.5px;align-items:center;padding:2.8px 5.6px 2.8px 11.2px;border-radius:936.6px;background:var(--hdr);border:1px solid var(--line);font-size:12.2px">${fmtF(parse(x))}${n?` · ${esc(n)}`:''}<button type="button" data-h="${x}" aria-label="ลบวันหยุด" style="width:18.8px;height:18.8px;border-radius:50%;color:var(--muted)">×</button></span>`}).join(''):'<span class="text-sm muted">ยังไม่ได้ตั้งวันหยุด</span>';
   $('holList').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{cfg.hol=cfg.hol.filter(x=>x!==b.dataset.h);delete cfg.holN[b.dataset.h];save();renderHol();render()})}
 /* วันหยุด/วันสำคัญจากปฏิทิน BPK 2570 (2027): [วันที่, ชื่อ, เป็นวันหยุดราชการ] */
 const CAL27=[['2027-01-01','วันขึ้นปีใหม่',1],['2027-01-09','วันเด็ก',0],['2027-01-16','วันครู',0],['2027-02-06','วันตรุษจีน',0],['2027-02-14','วันวาเลนไทน์',0],['2027-04-05','วันเช็งเม้ง',0],['2027-04-13','วันสงกรานต์',1],['2027-04-14','วันสงกรานต์',1],['2027-04-15','วันสงกรานต์',1],['2027-05-01','วันแรงงาน',1],['2027-05-04','วันฉัตรมงคล',1],['2027-05-20','วันวิสาขบูชา',1],['2027-06-03','วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าฯ พระบรมราชินี',1],['2027-07-18','วันอาสาฬหบูชา',1],['2027-07-19','วันเข้าพรรษา',1],['2027-07-28','วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว',1],['2027-08-12','วันแม่',1],['2027-08-16','วันสารทจีน',0],['2027-10-13','วันนวมินทรมหาราช',1],['2027-10-15','วันออกพรรษา',0],['2027-10-23','วันปิยมหาราช',1],['2027-11-13','วันลอยกระทง',0],['2027-12-05','วันพ่อ',1],['2027-12-10','วันรัฐธรรมนูญ',1],['2027-12-31','วันสิ้นปี',1]];
@@ -1079,7 +1080,7 @@ function renderCal(){
     const dt=parse(d),wk=dt.getDay()===0||dt.getDay()===6,has=have.has(d);
     const chk=has||(off&&!wk);
     const note=has?'เพิ่มแล้ว':wk?'ตรงกับเสาร์-อาทิตย์อยู่แล้ว':'';
-    return `<label class="flex items-start gap-2 text-sm py-1 ${has?'muted':''}" style="cursor:${has?'default':'pointer'}"><input type="checkbox" data-cal="${d}" ${chk?'checked':''} ${has?'disabled':''} style="accent-color:var(--accent);margin-top:3px"><span><b>${dt.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})}</b> ${esc(n)}${note?` <span class="text-xs muted">(${note})</span>`:''}</span></label>`}).join('')}
+    return `<label class="flex items-start gap-2 text-sm py-1 ${has?'muted':''}" style="cursor:${has?'default':'pointer'}"><input type="checkbox" data-cal="${d}" ${chk?'checked':''} ${has?'disabled':''} style="accent-color:var(--accent);margin-top:2.8px"><span><b>${dt.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})}</b> ${esc(n)}${note?` <span class="text-xs muted">(${note})</span>`:''}</span></label>`}).join('')}
 $('calAdd').onclick=()=>{const v=[...$('calList').querySelectorAll('[data-cal]:checked:not(:disabled)')].map(x=>x.dataset.cal);
   if(!v.length){toast('ยังไม่ได้เลือกวันที่จะเพิ่ม');return}
   cfg.hol=[...new Set([...(cfg.hol||[]),...v])].sort();cfg.holN=cfg.holN||{};v.forEach(d=>{const r=CAL27.find(x=>x[0]===d);if(r)cfg.holN[d]=r[1]});save();renderHol();render();toast('เพิ่มวันหยุด '+v.length+' วันแล้ว')};
@@ -1188,9 +1189,9 @@ save=function(){diffLog();__save();prevStr=JSON.stringify(tasks)};
 function renderHist(){
   const L=hist.slice().reverse().slice(0,250);let day='';
   $('hsBody').innerHTML=L.length?L.map(h=>{const d=new Date(h.ts),dk=d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-    const head=dk!==day?`<div class="text-[13px] font-semibold muted pt-3 pb-1">${dk}</div>`:'';day=dk;
+    const head=dk!==day?`<div class="text-[12.2px] font-semibold muted pt-3 pb-1">${dk}</div>`:'';day=dk;
     const tm=d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
-    return head+`<div style="display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:14px"><span class="muted" style="width:44px;flex-shrink:0">${tm}</span><div class="flex-1">${h.detail?`<details><summary style="cursor:pointer">${esc(h.text)}</summary><div class="text-[13px] muted mt-1">${h.detail.map(esc).join('<br>')}</div></details>`:esc(h.text)}</div></div>`}).join(''):'<div class="text-sm muted py-6 text-center">ยังไม่มีประวัติการเปลี่ยนแปลง</div>';
+    return head+`<div style="display:flex;gap:11.2px;padding:5.6px 0;border-top:1px solid var(--line);font-size:13.1px"><span class="muted" style="width:41.2px;flex-shrink:0">${tm}</span><div class="flex-1">${h.detail?`<details><summary style="cursor:pointer">${esc(h.text)}</summary><div class="text-[12.2px] muted mt-1">${h.detail.map(esc).join('<br>')}</div></details>`:esc(h.text)}</div></div>`}).join(''):'<div class="text-sm muted py-6 text-center">ยังไม่มีประวัติการเปลี่ยนแปลง</div>';
 }
 $('hsBtn').onclick=()=>{renderHist();$('hsDlg').showModal()};
 $('hsClear').onclick=()=>{if(confirm('ล้างประวัติทั้งหมดหรือไม่?')){hist=[];try{localStorage.removeItem(HK)}catch(e){}renderHist()}};
@@ -1223,8 +1224,8 @@ var renaming=null;
 function renderPeople(){
   syncPeople();
   $('pList').innerHTML=cfg.people.slice().sort(byName).map(n=>{
-    const box='display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--hdr)';
-    if(renaming===n)return `<div style="${box}"><span class="av sm" style="background:${avc(n)}">${esc(ini(n))}</span><input id="renInput" class="field" style="height:34px" maxlength="40" value="${esc(n)}" aria-label="ชื่อใหม่"><button type="button" id="renOk" class="btn btn-primary" style="height:34px;padding:0 12px">บันทึก</button><button type="button" id="renNo" class="btn btn-ghost" style="height:34px;padding:0 12px">ยกเลิก</button></div>`;
+    const box='display:flex;align-items:center;gap:9.4px;padding:7.5px 9.4px;border:1px solid var(--line);border-radius:11.2px;background:var(--hdr)';
+    if(renaming===n)return `<div style="${box}"><span class="av sm" style="background:${avc(n)}">${esc(ini(n))}</span><input id="renInput" class="field" style="height:31.9px" maxlength="40" value="${esc(n)}" aria-label="ชื่อใหม่"><button type="button" id="renOk" class="btn btn-primary" style="height:31.9px;padding:0 11.2px">บันทึก</button><button type="button" id="renNo" class="btn btn-ghost" style="height:31.9px;padding:0 11.2px">ยกเลิก</button></div>`;
     return `<div style="${box}"><span class="av sm" style="background:${avc(n)}">${esc(ini(n))}</span><span class="flex-1 truncate">${esc(n)}</span>
       <span class="text-xs muted">${taskCount(n)} งาน</span>
       <button type="button" data-ren="${esc(n)}" class="ib" title="เปลี่ยนชื่อ" aria-label="เปลี่ยนชื่อ ${esc(n)}">${IC_EDIT}</button>
@@ -1286,7 +1287,7 @@ function renderWL(){
     const cells=weeks.map(w=>{const we=addD(w,6),act=mine.filter(t=>parse(t.start)<=we&&parse(t.end)>=w),n=act.length;
       const bg=n?`background:color-mix(in srgb,${n>cap?'#d8393b':'var(--accent)'} ${Math.min(78,16+n*14)}%,var(--card));${n>cap?'color:#fff;':''}`:'color:var(--muted)';
       return `<td><div class="hc" style="${bg}" title="${esc(act.slice(0,8).map(t=>t.name).join('\n'))}">${n||'·'}</div></td>`}).join('');
-    return `<tr><td><span style="display:inline-flex;align-items:center;gap:8px"><span class="av sm" style="background:${p==='-'?'var(--muted)':avc(p)}">${esc(ini(p))}</span>${p==='-'?'ไม่ระบุ':esc(p)}</span></td>
+    return `<tr><td><span style="display:inline-flex;align-items:center;gap:7.5px"><span class="av sm" style="background:${p==='-'?'var(--muted)':avc(p)}">${esc(ini(p))}</span>${p==='-'?'ไม่ระบุ':esc(p)}</span></td>
       <td style="text-align:center">${mine.length}</td><td style="text-align:center;${od?'color:var(--tr);font-weight:600':'color:var(--muted)'}">${od}</td>${cells}</tr>`}).join('');
   $('wlBody').innerHTML=`<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>ผู้รับผิดชอบ</th><th style="text-align:center">กำลังถือ</th><th style="text-align:center">ล่าช้า</th>${weeks.map(w=>`<th style="text-align:center">${fmtS(w)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
     <p class="text-xs muted mt-3">หัวคอลัมน์คือวันจันทร์ของแต่ละสัปดาห์ ช่องสีแดงคือสัปดาห์ที่มีงานซ้อนเกินเกณฑ์ที่ตั้งไว้ เอาเมาส์ชี้ที่ช่องเพื่อดูชื่องาน</p>`;
@@ -1299,7 +1300,7 @@ function renderStatDlg(){
   const V=vis(),c=counts();
   const dn=V.filter(t=>t.status==='completed'&&t.done),ot=dn.filter(t=>t.done<=t.end).length;
   const late=V.filter(t=>calc(t).k==='overdue'),avgL=late.length?late.reduce((a,t)=>a+diff(ref,parse(t.end)),0)/late.length:0;
-  const kpi=(v,l,sub)=>`<div class="kpi"><div class="font-s text-[28px] font-semibold leading-none">${v}</div><div class="text-sm mt-1.5">${l}</div><div class="text-xs muted mt-0.5">${sub||'&nbsp;'}</div></div>`;
+  const kpi=(v,l,sub)=>`<div class="kpi"><div class="font-s text-[26.2px] font-semibold leading-none">${v}</div><div class="text-sm mt-1.5">${l}</div><div class="text-xs muted mt-0.5">${sub||'&nbsp;'}</div></div>`;
   const months=[];for(let i=5;i>=0;i--){const d=new Date(today.getFullYear(),today.getMonth()-i,1);months.push({k:iso(d).slice(0,7),l:d.toLocaleDateString('th-TH',{month:'short'}),n:0})}
   dn.forEach(t=>{const m=months.find(x=>x.k===t.done.slice(0,7));if(m)m.n++});
   const mx=Math.max(1,...months.map(m=>m.n));
@@ -1307,19 +1308,19 @@ function renderStatDlg(){
   const prow=people.map(p=>{const mine=V.filter(t=>t.owner===p),cd=mine.filter(t=>t.status==='completed'),od=mine.filter(t=>calc(t).k==='overdue').length,
     d2=cd.filter(t=>t.done),o2=d2.filter(t=>t.done<=t.end).length;
     return `<tr><td>${p==='-'?'ไม่ระบุ':esc(p)}</td><td>${mine.length}</td><td>${cd.length}</td><td>${mine.length-cd.length}</td><td style="${od?'color:var(--tr);font-weight:600':''}">${od}</td><td>${d2.length?Math.round(o2/d2.length*100)+'%':'-'}</td></tr>`}).join('');
-  $('stBody').innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+  $('stBody').innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(178.1px,1fr));gap:9.4px">
     ${kpi(c.all,'งานทั้งหมด',`เสร็จแล้ว ${c.all?Math.round(c.completed/c.all*100):0}%`)}
     ${kpi(dn.length?Math.round(ot/dn.length*100)+'%':'-','ส่งตรงเวลา',dn.length?`${ot} จาก ${dn.length} งานที่เสร็จ`:'ยังไม่มีงานที่บันทึกวันเสร็จ')}
     ${kpi(late.length,'ล่าช้าอยู่ตอนนี้',late.length?`เฉลี่ย ${avgL.toFixed(1)} วัน`:'ไม่มีงานล่าช้า')}
     ${kpi(c.soon,'ใกล้กำหนด',`ภายใน ${cfg.soon} ${cfg.wd?'วันทำการ':'วัน'}`)}</div>
-    <div class="grid gap-6 mt-6" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="grid gap-6 mt-6" style="grid-template-columns:repeat(auto-fit,minmax(281.2px,1fr))">
       <div><div class="text-sm font-semibold mb-2">งานที่เสร็จต่อเดือน (6 เดือนล่าสุด)</div>
-        <div style="display:flex;align-items:flex-end;gap:12px;height:150px;border-bottom:1px solid var(--line);padding:0 6px">
-          ${months.map(m=>`<div style="flex:1;text-align:center"><div class="text-xs font-semibold">${m.n||''}</div><div style="height:${Math.round(m.n/mx*110)}px;min-height:${m.n?4:0}px;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#000));border-radius:6px 6px 0 0"></div></div>`).join('')}</div>
-        <div style="display:flex;gap:12px;padding:4px 6px">${months.map(m=>`<div class="text-xs muted" style="flex:1;text-align:center">${m.l}</div>`).join('')}</div>
+        <div style="display:flex;align-items:flex-end;gap:11.2px;height:140.6px;border-bottom:1px solid var(--line);padding:0 5.6px">
+          ${months.map(m=>`<div style="flex:1;text-align:center"><div class="text-xs font-semibold">${m.n||''}</div><div style="height:${Math.round(m.n/mx*110)}px;min-height:${m.n?4:0}px;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#000));border-radius:5.6px 5.6px 0 0"></div></div>`).join('')}</div>
+        <div style="display:flex;gap:11.2px;padding:3.8px 5.6px">${months.map(m=>`<div class="text-xs muted" style="flex:1;text-align:center">${m.l}</div>`).join('')}</div>
         <p class="text-xs muted mt-2">นับจากวันที่ทำเครื่องหมายเสร็จ งานที่เสร็จก่อนมีระบบนี้จะไม่ถูกนับ</p></div>
       <div><div class="text-sm font-semibold mb-2">สัดส่วนสถานะ</div>
-        <div style="display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px">${['completed','ontrack','soon','overdue'].map(k=>c[k]?`<i title="${c[k]} งาน" style="flex:${c[k]};background:${COL[k]}"></i>`:'').join('')}</div>
+        <div style="display:flex;height:13.1px;border-radius:6.6px;overflow:hidden;gap:2px">${['completed','ontrack','soon','overdue'].map(k=>c[k]?`<i title="${c[k]} งาน" style="flex:${c[k]};background:${COL[k]}"></i>`:'').join('')}</div>
         <div class="text-xs muted mt-2">เสร็จ ${c.completed}, กำลังทำ ${c.ontrack}, ใกล้กำหนด ${c.soon}, ล่าช้า ${c.overdue}</div></div></div>
     <div class="text-sm font-semibold mt-6 mb-1">แยกตามผู้รับผิดชอบ</div>
     <table class="tbl"><thead><tr><th>ผู้รับผิดชอบ</th><th>ทั้งหมด</th><th>เสร็จแล้ว</th><th>ค้างอยู่</th><th>ล่าช้า</th><th>ส่งตรงเวลา</th></tr></thead><tbody>${prow||'<tr><td colspan="6" class="muted">ไม่มีข้อมูล</td></tr>'}</tbody></table>`;
