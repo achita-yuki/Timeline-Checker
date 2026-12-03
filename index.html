@@ -454,17 +454,16 @@ function toast(msg,undoable){const el=$('toast');el.textContent=msg;if(undoable)
 function holName(d){const k=iso(d);return (cfg.hol||[]).includes(k)?((cfg.holN||{})[k]||'วันหยุด'):null}
 function load(){
   try{const c=JSON.parse(localStorage.getItem(CFG));if(c&&c.soon)cfg=c}catch(e){}
-  try{const t=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(t)){tasks=t.map(x=>({prio:'medium',note:'',...x}));return}}catch(e){}
-  const mk=(n,o,s,e,st,p='medium',nt='')=>({id:crypto.randomUUID(),name:n,owner:o,start:iso(addD(today,s)),end:iso(addD(today,e)),status:st,prio:p,note:nt});
-  tasks=[
-    mk('ออกแบบโครงสร้างฐานข้อมูล','สมชาย',-20,-8,'completed','high','ERD ผ่านการอนุมัติแล้ว'),
-    mk('พัฒนาหน้าล็อกอิน','มานี',-12,-2,'inprogress','high','รอเชื่อมระบบสิทธิ์ผู้ใช้งาน'),
-    mk('เตรียมข้อมูลทดสอบ','วีระ',-5,2,'inprogress','medium','ใช้ชุดข้อมูลจำลอง 500 รายการ'),
-    mk('เขียนเอกสารคู่มือผู้ใช้','ศิริพร',-3,12,'inprogress','low',''),
-    mk('ทดสอบระบบรวม (UAT)','สมชาย',4,18,'notstarted','high','นัดประชุมทีม QA'),
-    mk('อบรมผู้ใช้งาน','มานี',20,26,'notstarted','medium','')
-  ];
-  save();
+  try{const t=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(t)){
+    /* ล้างข้อมูลช่วงทดลองที่เคยถูกใส่ไว้ให้อัตโนมัติ (ต้องตรงกับชุดตัวอย่างเดิมครบทั้ง 6 งาน ทั้งชื่อและผู้รับผิดชอบ) */
+    const SEED=['ออกแบบโครงสร้างฐานข้อมูล|สมชาย','พัฒนาหน้าล็อกอิน|มานี','เตรียมข้อมูลทดสอบ|วีระ','เขียนเอกสารคู่มือผู้ใช้|ศิริพร','ทดสอบระบบรวม (UAT)|สมชาย','อบรมผู้ใช้งาน|มานี'];
+    const keys=t.map(x=>x.name+'|'+x.owner);
+    if(t.length===6&&SEED.every(k=>keys.includes(k))){
+      tasks=[];cfg.people=(cfg.people||[]).filter(n=>!['สมชาย','มานี','วีระ','ศิริพร'].includes(n));
+      try{localStorage.removeItem('timeline-checker-hist')}catch(e){}
+      save();return}
+    tasks=t.map(x=>({prio:'medium',note:'',...x}));return}}catch(e){}
+  tasks=[]; /* เปิดใช้ครั้งแรกเริ่มจากหน้าว่าง ไม่มีข้อมูลตัวอย่าง */
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(tasks));localStorage.setItem(CFG,JSON.stringify(cfg))}catch(e){}}
 
